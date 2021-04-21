@@ -1,0 +1,1 @@
+* **Can I load multiple files at once into a single dataset?**: Asterisks in S3A or File URLs will be treated as wildcards in most of the data loaders.  For example `s3a://my_bucket/data/*/content.csv` will load all `content.csv` files in all folders in the `data` directory in `my_bucket`
