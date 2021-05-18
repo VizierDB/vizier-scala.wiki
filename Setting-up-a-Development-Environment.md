@@ -43,8 +43,16 @@ The following commands checkout vizier and its upstream dependencies
 ```sh
 git clone https://github.com/VizierDB/vizier-scala.git
 cd vizier-scala
+```
+
+## Upstream Dependencies
+
+If you plan to do any development work with upstream packages (Mimir, Caveats, and/or the UI), check these out now as well.
+
+```sh
 sbt checkout
 ```
+
 
 ## Run Vizier
 Run Vizier with
