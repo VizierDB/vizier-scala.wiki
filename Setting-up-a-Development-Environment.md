@@ -36,36 +36,22 @@ export PATH="$PATH:/opt/sbt/bin"
 ```
 
 
-#### Install yarn
+## Clone Vizier
 
-Follow the instructions here: https://classic.yarnpkg.com/en/docs/install
+The following commands checkout vizier and its upstream dependencies
 
-## Install Vizier Stack
-
-Run these commands in the working directory where you plan to edit Vizier.
-
-#### Install and run Mimir v2
-
-See instructions [here](https://github.com/UBOdin/mimir).  Make sure SBT is installed and on your path.
 ```sh
-git clone https://github.com/UBOdin/mimir-caveats.git
-cd mimir-caveats
-sbt publishLocal
-cd ..
-git clone https://github.com/UBOdin/mimir-api.git
-cd mimir-api
-sbt compile
+git clone https://github.com/VizierDB/vizier-scala.git
+cd vizier-scala
+sbt checkout
 ```
 
-Run Mimir-Vizier with
+## Run Vizier
+Run Vizier with
 ```sh
 sbt run
 ```
-
-You can test that the Mimir server is running with:
-```sh
-curl http://localhost:8089
-```
+You should now be able to connect to the Vizier UI at http://localhost:5000
 
 ##### Other Useful Hints for Scala Development
 * SBT can be painfully slow.  Just type `sbt` to get into interactive mode... it's a bit faster.
@@ -73,46 +59,37 @@ curl http://localhost:8089
 * [Scala Metals](https://scalameta.org/metals/) integrates nicely with most popular Code Editors and IDEs.
 
 
-#### Install, Configure, and Build Vizier-UI
+#### If you're working with the Vizier-UI
 
-See instructions [here](https://test-vizier-db.readthedocs.io/en/latest/install.html#install-manually).
+Vizier has a prebuilt/optimized copy of the React app internally.  To make changes without going through repeated build cycles, you'll want to use React's development server.  Start by installing yarn following the instructions here: https://classic.yarnpkg.com/en/docs/install
+
+Next, make sure the UI repository is checked out and download yarn dependencies.
+
 ```sh
-cd web-api-async
-git clone https://github.com/VizierDB/web-ui
-cd web-ui
+cd vizier-scala # adjust path as needed
+sbt checkout
+cd upstream/ui
 yarn install
 ```
+(you only need to do this once)
 
-Most UI configuration is in the file `public/env.js`.  The key thing to edit is the API URL, which should point at wherever the API server is being hosted.  The configuration listed above would place it here:
+CORS restrictions default to only allowing Javascript connections back to the same host that provided the javascript.  To use React's development server along with Vizier, you'll need to start Vizier without these restrictions enabled.  In one shell (terminal window) run:
 ```sh
-  API_URL: 'http://localhost:5000/vizier-db/api/v1/'
+cd vizier-scala # adjust path as needed
+sbt run -- --connect-from-any-host
 ```
 
-Build the UI:
+Then start the React development server in another shell:
 ```sh
-yarn build
+cd vizier-scala/upstream/ui # adjust path as needed
 ```
+The UI will automatically open in your browser.
 
-#### Install and run Vizier-API
+###### Deploying the new UI
 
-See instructions [here](https://test-vizier-db.readthedocs.io/en/latest/install.html#install-manually) and [here](https://github.com/VizierDB/web-api-async).
+To rebuild the UI and deploy it into the Vizier source tree, run the following script:
 ```sh
-git clone https://github.com/VizierDB/web-api-async.git --branch mimir-api-integration
-cd web-api-async
-pyenv local 3.7.4
-pip install wheel
-pip install git+https://github.com/VizierDB/Vistrails.git
-pip install -r requirements.txt
-pip install -e .
+cd vizier-scala # adjust path as needed
+python3 scripts/build_ui.py
 ```
 
-To start vizier in development mode, make sure that `mimir-api`, `web-ui`, and `web-api-async` are all in the same directory, and run the following from the `web-api-async` directory.
-```
-$> ./tools/vizier devmimir devui
-```
-
-```sh
-curl http://localhost:5000
-```
-
-You should now be able to connect to the Vizier UI at http://localhost:5000/vizier-db/api/v1/web-ui/vizier-db
