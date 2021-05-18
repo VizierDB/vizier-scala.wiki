@@ -38,11 +38,12 @@ export PATH="$PATH:/opt/sbt/bin"
 
 #### Clone Vizier
 
-The following commands checkout vizier and its upstream dependencies
+The following commands checkout vizier and its python dependencies
 
 ```sh
 git clone https://github.com/VizierDB/vizier-scala.git
 cd vizier-scala
+pip3 install -r src/main/resources/requirements.txt
 ```
 
 #### Upstream Dependencies
@@ -50,6 +51,7 @@ cd vizier-scala
 If you plan to do any development work with upstream packages (Mimir, Caveats, and/or the UI), check these out now as well.
 
 ```sh
+cd vizier-scala # adjust path as needed
 sbt checkout
 ```
 
