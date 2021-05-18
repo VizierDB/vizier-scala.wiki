@@ -36,7 +36,7 @@ export PATH="$PATH:/opt/sbt/bin"
 ```
 
 
-## Clone Vizier
+#### Clone Vizier
 
 The following commands checkout vizier and its upstream dependencies
 
@@ -45,7 +45,7 @@ git clone https://github.com/VizierDB/vizier-scala.git
 cd vizier-scala
 ```
 
-## Upstream Dependencies
+#### Upstream Dependencies
 
 If you plan to do any development work with upstream packages (Mimir, Caveats, and/or the UI), check these out now as well.
 
@@ -53,6 +53,10 @@ If you plan to do any development work with upstream packages (Mimir, Caveats, a
 sbt checkout
 ```
 
+#### Other Useful Hints for Scala Development
+* SBT can be painfully slow.  Just type `sbt` to get into interactive mode... it's a bit faster.
+* If that's not fast enough, try [bloop](https://scalacenter.github.io/bloop/).  It requires a little more setup, but makes compiling a lot smoother.
+* [Scala Metals](https://scalameta.org/metals/) integrates nicely with most popular Code Editors and IDEs.
 
 ## Run Vizier
 Run Vizier with
@@ -60,12 +64,6 @@ Run Vizier with
 sbt run
 ```
 You should now be able to connect to the Vizier UI at http://localhost:5000
-
-##### Other Useful Hints for Scala Development
-* SBT can be painfully slow.  Just type `sbt` to get into interactive mode... it's a bit faster.
-* If that's not fast enough, try [bloop](https://scalacenter.github.io/bloop/).  It requires a little more setup, but makes compiling a lot smoother.
-* [Scala Metals](https://scalameta.org/metals/) integrates nicely with most popular Code Editors and IDEs.
-
 
 ## Developing the Vizier-UI
 
