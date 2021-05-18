@@ -67,7 +67,7 @@ You should now be able to connect to the Vizier UI at http://localhost:5000
 * [Scala Metals](https://scalameta.org/metals/) integrates nicely with most popular Code Editors and IDEs.
 
 
-#### If you're working with the Vizier-UI
+## Developing the Vizier-UI
 
 Vizier has a prebuilt/optimized copy of the React app internally.  To make changes without going through repeated build cycles, you'll want to use React's development server.  Start by installing yarn following the instructions here: https://classic.yarnpkg.com/en/docs/install
 
