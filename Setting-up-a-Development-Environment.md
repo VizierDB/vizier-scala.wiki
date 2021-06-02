@@ -90,6 +90,7 @@ sbt run -- --connect-from-any-host
 Then start the React development server in another shell:
 ```sh
 cd vizier-scala/upstream/ui # adjust path as needed
+yarn start
 ```
 The UI will automatically open in your browser.
 
