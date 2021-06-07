@@ -26,3 +26,5 @@
 ### Developer Guide
 * [Vizier Architecture](Vizier-Architecture)
 * [Creating New Cells](DevGuide-Cells)
+* [Development "Gotchas"](DevGuide-Gotchas)
+* [Code Overview](DevGuide-Overview)
