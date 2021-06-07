@@ -28,3 +28,4 @@ A few distinguishing features:
 6. Hack on Vizier with a [Development Environment](Setting-up-a-Development-Environment)
    * [Create new Cell Types](DevGuide-Cells)
    * [Development "Gotchas"](DevGuide-Gotchas)
+   * [Developer Overview](DevGuide-Overview)
