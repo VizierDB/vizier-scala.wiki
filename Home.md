@@ -27,3 +27,4 @@ A few distinguishing features:
    * Using [Sampling Cells](Cell-Sampling)
 6. Hack on Vizier with a [Development Environment](Setting-up-a-Development-Environment)
    * [Create new Cell Types](DevGuide-Cells)
+   * [Development "Gotchas"](DevGuide-Gotchas)
