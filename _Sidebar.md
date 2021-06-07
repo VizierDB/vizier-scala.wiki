@@ -2,6 +2,9 @@
 <a href="../wiki"><img src="https://vizierdb.info/assets/graphics/vizier.svg" height=150 width=150 /></a>
 </center>
 
+### Chat
+* [Matrix](https://matrix.to/#/#vizier:chat.odin.cse.buffalo.edu)
+
 ### Getting Started
 * [Install Vizier Desktop](Desktop-Install)
 * [Tutorial](Getting-Started)
