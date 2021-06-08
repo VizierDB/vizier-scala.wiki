@@ -4,6 +4,7 @@
 
 ### Chat
 * [Matrix](https://matrix.to/#/#vizier:chat.odin.cse.buffalo.edu)
+* [Gitter](https://gitter.im/VizierDB/community)
 
 ### Getting Started
 * [Install Vizier Desktop](Desktop-Install)
