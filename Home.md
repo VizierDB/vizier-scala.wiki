@@ -29,3 +29,4 @@ A few distinguishing features:
    * [Create new Cell Types](DevGuide-Cells)
    * [Development "Gotchas"](DevGuide-Gotchas)
    * [Developer Overview](DevGuide-Overview)
+   * [The Cell State Model](DevGuide-CellStates)
