@@ -73,6 +73,6 @@ The above table describes *default* cell behavior when the workflow is modified.
 * **thawFrom**: All cells at and after the modification point move to the WAITING state.
 
 Additionally, the following describe in-situ changes to the workflow.
-* **complete*: The affected cell moves to the DONE state.  All subsequent WAITING cells with a dependency on any outputs of the affected cell move to the STALE state.  All other WAITING cells prior to the first STALE cell move to the DONE state.  The first STALE cell moves to the RUNNING state.
+* **complete**: The affected cell moves to the DONE state.  All subsequent WAITING cells with a dependency on any outputs of the affected cell move to the STALE state.  All other WAITING cells prior to the first STALE cell move to the DONE state.  The first STALE cell moves to the RUNNING state.
 * **abort**: All cells in the WAITING, BLOCKED, STALE, and RUNNING states move to the CANCELLED state.  All cells originally in an invalid provenance state have their results cleared.
 * **error**: The affected cell moves to the ERROR state.  All subsequent cells in the WAITING, BLOCKED, STALE, and RUNNING states move to the CANCELLED state.  All cells originally in an invalid provenance state have their results cleared.
