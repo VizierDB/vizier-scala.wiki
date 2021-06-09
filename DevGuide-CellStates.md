@@ -56,7 +56,7 @@ In summary:
 | **RUNNING**   | Incomplete | Maybe [2] | Yes                  | STALE         |
 | **ERROR**     | Complete   | No        | No                   | STALE         |
 | **CANCELLED** | Tentative  | Maybe [1] | No                   | WAITING       |
-| **DONE**      | Complete   | Maybe [1] | No                   | DONE          |
+| **DONE**      | Complete   | Yes       | No                   | DONE          |
 | **FROZEN**    | Complete   | Maybe [3] | No                   | FROZEN        |
 
 Notes:
@@ -64,3 +64,12 @@ Notes:
 2. Cells in the RUNNING state have invalid results until cell execution completes (whether successfully or not).  The result may be reusable once the cell enters the done state.
 3. Although FROZEN cells are never executed, it may be possible to re-use the cell state when the cell is thawed.
 
+The above table describes *default* cell behavior when the workflow is modified.  Each modification deviates from this behavior as follows:
+* **append**: The new cell enters in the STALE state.
+* **insert**: The new cell enters in the STALE state.  All DONE cells after the insertion point move to the WAITING state.
+* **delete**: All DONE cells after the insertion point enter the WAITING state.
+* **update**: The updated cell moves to the STALE state.  All DONE cells after the insertion point move to the WAITING state.
+* **freezeOne**: The frozen cell moves to the FROZEN state.  All DONE cells after the modification point move to the WAITING state.  If the frozen cell is in a state with a non-reusable result, the result is deleted.
+* **thawOne**: The thawed cell moves to the WAITING state.  All DONE cells after the modification point move to the WAITING state.
+* **freezeFrom**: All cells at and after the modification point move to the FROZEN state.  Any cells being frozen in states with a non-reusable results have their results deleted.
+* **thawFrom**: All cells at and after the modification point move to the WAITING state.
