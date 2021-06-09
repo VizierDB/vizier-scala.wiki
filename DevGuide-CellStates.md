@@ -4,6 +4,7 @@ cell describes the effects (messages and state updates) of running the
 computation described by the associated **Module** on the state produced by 
 running each of the preceding cells in sequential order.
 
+### State Diagram
 Because code execution is not instantaneous (or always successful), cells 
 reach this point thorough the following state diagram:
 
@@ -24,11 +25,12 @@ Clone or Thaw Cell                           Freeze Cell
   New Cell (or Clone cell in the ERROR state)
 ```
 
-Cell execution and this state transition table is managed by the **Scheduler**.
-Cell states, and their **Result** are described as follows.
-
 We make a distinction between pending states (WAITING, BLOCKED, STALE, RUNNING)
 and final states (DONE, CANCELLED, ERROR, FROZEN)
+
+### State Definitions
+Cell execution and this state transition table is managed by the **Scheduler**.
+Cell states, and their **Result** are described as follows:
 
 * **WAITING**: The state of the cell's **Result** is unknown.  It has one, but a preceding cell is still running and we don't have enough information to guarantee that it won't invalidate this cell's **Result**.  Accordingly `resultId` may or may not be valid.  If this cell transitions to the DONE state without going through the BLOCKED or STALE states, `resultId` will remain unchanged. The cell needs to be re-executed if provenance data in `resultId` is stale or if `resultId` is `None`.
 
@@ -62,6 +64,7 @@ Notes:
 3. Although FROZEN cells are never executed, it may be possible to re-use the cell state when the cell is thawed.  
 4. A cell in the RUNNING or ERROR state has a result object, but the input and output artifacts encoded in this result object do not completely describe the cell's provenance.  When transitioning/cloning a cell from this state into a state with a valid provenance, the result object MUST be cleared (with the exception of the RUNNING → DONE transition).
 
+### State Transitions
 The above table describes *default* cell behavior when the workflow is modified.  Each modification deviates from this behavior as follows:
 * **append**: The new cell enters in the STALE state.
 * **insert**: The new cell enters in the STALE state.  All DONE cells after the insertion point move to the WAITING state.
@@ -76,3 +79,4 @@ Additionally, the following describe in-situ changes to the workflow.
 * **complete**: The affected cell moves to the DONE state.  All subsequent WAITING cells with a dependency on any outputs of the affected cell move to the STALE state.  All other WAITING cells prior to the first STALE cell move to the DONE state.  The first STALE cell moves to the RUNNING state.
 * **abort**: All cells in the WAITING, BLOCKED, STALE, and RUNNING states move to the CANCELLED state.  All cells originally in an invalid provenance state have their results cleared.
 * **error**: The affected cell moves to the ERROR state.  All subsequent cells in the WAITING, BLOCKED, STALE, and RUNNING states move to the CANCELLED state.  All cells originally in an invalid provenance state have their results cleared.
+
