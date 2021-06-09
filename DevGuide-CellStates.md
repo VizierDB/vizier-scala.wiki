@@ -62,7 +62,7 @@ In summary:
 Notes:
 1. Cells in the WAITING or STALE states *may* have reusable results, but this is a non-local decision.  See Scheduler.updateCellState
 2. Cells in the RUNNING state have invalid results until cell execution completes (whether successfully or not).  The result may be reusable once the cell enters the done state.
-3. Although FROZEN cells are never executed, it may be possible to re-use the cell state when the cell is thawed.
+3. Although FROZEN cells are never executed, it may be possible to re-use the cell state when the cell is thawed.  
 
 The above table describes *default* cell behavior when the workflow is modified.  Each modification deviates from this behavior as follows:
 * **append**: The new cell enters in the STALE state.
@@ -71,5 +71,8 @@ The above table describes *default* cell behavior when the workflow is modified.
 * **update**: The updated cell moves to the STALE state.  All DONE cells after the insertion point move to the WAITING state.
 * **freezeOne**: The frozen cell moves to the FROZEN state.  All DONE cells after the modification point move to the WAITING state.  If the frozen cell is in a state with a non-reusable result, the result is deleted.
 * **thawOne**: The thawed cell moves to the WAITING state.  All DONE cells after the modification point move to the WAITING state.
-* **freezeFrom**: All cells at and after the modification point move to the FROZEN state.  Any cells being frozen in states with a non-reusable results have their results deleted.
+* **freezeFrom**: All cells at and after the modification point move to the FROZEN state.  Any cells being frozen in states with a non-reusable results have their results cleared.
 * **thawFrom**: All cells at and after the modification point move to the WAITING state.
+* **abort**: All cells in the WAITING, BLOCKED, STALE, and RUNNING states move to the CANCELLED state.  All cells originally in the BLOCKED, STALE, and RUNNING states have their results cleared.
+* **error**: The affected cell moves to the ERROR state.  All subsequent cells in the WAITING, BLOCKED, STALE, and RUNNING states move to the CANCELLED state.  All cells originally in the BLOCKED, STALE, and RUNNING states have their results cleared.
+
