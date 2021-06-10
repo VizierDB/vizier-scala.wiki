@@ -82,7 +82,30 @@ Additionally, the following describe in-situ changes to the workflow.
 
 ### The Cell Update Algorithm
 
-This is implemented in Provenance.updateCellStates.
+This algorithm is implemented in `Provenance.updateCellStates`.  The basic flow is:
 
-TBD
+1. Initialize empty scope and start at the first cell.
+2. Update cell state
+3. Update scope
+4. Go to next cell and repeat from 2 until no more cells left.
 
+##### Update Cell State
+
+The main purpose of this step is to attempt to resolve cells in the WAITING state into either the DONE or STALE state.  
+
+A WAITING cell can be resolved into the DONE state if its input provenance is consistent with the scope.  Specifically: For each artifact reference in the input provenance, we compare the reference's artifactId to the artifactId of the scope entry with the same userFacingName.  The input provenance is consistent with the scope if all userFacingNames in the input provenance are present in the scope, and corresponding artifactIds are identical.
+
+If the WAITING cell does not have a result object (i.e., has not yet been executed), or its input provenance is not consistent with the scope, it is resolved into the STALE state.
+
+This step is also used to do a little cleanup on cells in the CANCELLED and ERROR states.  These should never actually show up by the time the algorithm is called (as cloning the workflow removes these states).  In the interest of defensive programming, the default transitions are enforced here as well.  If the cell is in the ERROR state is is moved into the STALE state.  Likewise, cells in the CANCELLED state are treated as being in the WAITING state.
+
+##### Update Scope
+
+The scope is a mapping from the userFacingNames of artifacts to the artifactId of the artifact that the name encodes.  This step maintains the scope by incorporating the outcome of a cell's execution (the output provenance) into the scope.  Scope updates are computed based on the cell's state **after** being updated in the prior step, as follows:
+
+* WAITING: The prior step will never result in a cell in the WAITING state.
+* STALE: The output provenance of this cell is not valid, so we are unable to derive status information for subsequent cells; The algorithm ends.
+* RUNNING: The output provenance of this cell is not valid, so we are unable to derive status information for subsequent cells; The algorithm ends.
+* ERROR: The output provenance of this cell is not valid, so we are unable to derive status information for subsequent cells; The algorithm ends.
+* DONE: userFacingName/artifactId pairs in the output provenance are merged into the scope.
+* FROZEN: This cell is treated as if it were not present in the workflow.  The scope is not modified.
