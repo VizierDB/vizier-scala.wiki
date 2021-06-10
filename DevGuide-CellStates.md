@@ -22,7 +22,7 @@ Clone or Thaw Cell                        Freeze Cell
    `> STALE --> RUNNING --+----+--`
         ^
        /
-  New Cell (or Clone cell in the ERROR state)
+  New Cell or Clone cell in an ERROR, RUNNING, or STALE state
 ```
 
 We make a distinction between pending states (WAITING, BLOCKED, STALE, RUNNING)
