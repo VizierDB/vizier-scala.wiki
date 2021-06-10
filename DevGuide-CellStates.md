@@ -9,19 +9,19 @@ Because code execution is not instantaneous (or always successful), cells
 reach this point thorough the following state diagram:
 
 ```
-Clone or Thaw Cell                           Freeze Cell
-         \                                        |
-          v                                       V
-    --- WAITING --------------------> DONE     FROZEN
-   /       |                           ^
-  /    ,---+            ,-> CANCELLED  |
-  |   /    v           /          ^    |
-  |  |  BLOCKED ---+--+--> ERROR  |    |
-  |   \..,  |     /          ^    |    /
-   \     V  v   ,/           |    |   /
-    `--> STALE --> RUNNING --+----+--`
-           ^
-          /
+Clone or Thaw Cell                        Freeze Cell
+     \                                        |
+      v                                       V
+     WAITING --------------------> DONE     FROZEN
+   /    |                           ^
+  /     +--------------> CANCELLED  |
+ |      |                      ^    |
+ |      |               ERROR  |    |
+ |      |                 ^    |    /
+  \     v                 |    |   /
+   `> STALE --> RUNNING --+----+--`
+        ^
+       /
   New Cell (or Clone cell in the ERROR state)
 ```
 
@@ -32,31 +32,31 @@ and final states (DONE, CANCELLED, ERROR, FROZEN)
 Cell execution and this state transition table is managed by the **Scheduler**.
 Cell states, and their **Result** are described as follows:
 
-* **WAITING**: The state of the cell's **Result** is unknown.  It has one, but a preceding cell is still running and we don't have enough information to guarantee that it won't invalidate this cell's **Result**.  Accordingly `resultId` may or may not be valid.  If this cell transitions to the DONE state without going through the BLOCKED or STALE states, `resultId` will remain unchanged. The cell needs to be re-executed if provenance data in `resultId` is stale or if `resultId` is `None`.
+* **WAITING**: The input scope to this cell is not sufficiently defined to determine whether this cell is STALE or DONE.  The cell may or may not have a **Result** object.  If it does, the provenance is valid.  If the input provenance is unchanged once the scope has been resolved, the cell can immediately transition to the DONE state and reuse the result object.  If not, the cell transitions to the STALE state.  A cell in the WAITING state has valid input provenance, but incomplete output provenance.
 
-* **STALE**: The cell does not have a valid **Result** object, either because it is freshly inserted, or because an prior dependency of the cell was updated.  This cell will be re-evaluated by the **Scheduler** when the opportunity presents itself.  When the cell is in this state `resultId` must be ignored, and the cell always needs to be re-executed.
+* **STALE**: The input scope to this cell is sufficiently defined to assert that the cell's input provenance must use artifact versions that are different from the active scope.  This cell's **Result** object is stale and must be replaced.  This cell will be re-evaluated by the **Scheduler** when the opportunity presents itself.  A cell in the STALE state does not have valid output provenance.  A cell in the WAITING state has valid input provenance, but incomplete output provenance.
 
-* **RUNNING**: The cell has an incomplete **Result** object.  When the cell is in this state `resultId` should be ignored, except for notification purposes (e.g., displaying cell outputs as they arrive). 
+* **RUNNING**: A previously STALE cell who's module is currently being executed by the **Scheduler**.  The cell may have a **Result** object, but this object is incomplete until execution completes and the cell transitions into the DONE state.  The **Result** object should be ignored for all internal use, although its contents may be displayed to the user (e.g., displaying messages as they arrive).  A cell in the RUNNING state has incomplete input and output provenance.
 
-* **ERROR**: The cell was in the RUNNING state at one point, but failed to evaluate completely (e.g., due to a typo in a Python cell).  `resultId` contains a valid **Result** that describes the error.  There is no provenance data in `resultId` and the cell always needs to be re-executed.
+* **ERROR**: A previously RUNNING cell for which execution failed (e.g., due to a syntax error in a python cell).  The **Result** object contains message data that describes the error, but all provenance information in the result object should be ignored.  A cell in the ERROR state has incomplete input and output provenance.
 
-* **CANCELLED**: The cell was in a pending state when the workflow was aborted OR the cell was in a WAITING, BLOCKED, or STALE state when a preceding cell entered into the ERROR state.  `resultId`, if `Some(_)`, contains the **Result** of the last successful execution of the cell.  This cell needs to be re-executed if `resultId` is None or the associated provenance data is stale.
+* **CANCELLED**: The cell was in a pending state when the workflow was aborted OR the cell was in a WAITING, BLOCKED, or STALE state when a preceding cell entered into the ERROR state.  `resultId`, if `Some(_)`, contains the **Result** of the last successful execution of the cell.  This cell needs to be re-executed if `resultId` is None or the associated provenance data is stale.  A cell in the CANCELLED state has valid input provenance, but incomplete output provenance.
 
-* **DONE**: The computation described by the cell's **Module** completed successfully.  `resultId` references the result of the execution.  A cell in this  state does not need to be re-executed.
+* **DONE**: The computation described by the cell's **Module** completed successfully.  `resultId` references the result of the execution.  A cell in this  state does not need to be re-executed.  A cell in the DONE state has valid input and output provenance.
 
-* **FROZEN**: This cell has been temporarily removed from the workflow by user-request.  Execution ignores this cell and `resultId` references the **Result** from the most recent execution.  Cells in this state are never re-executed.
+* **FROZEN**: This cell has been temporarily removed from the workflow by user-request.  Execution ignores this cell and `resultId` references the **Result** from the most recent execution.  Cells in this state are never re-executed.  A cell in the FROZEN state has valid input and output provenance; Note that the output provenance should be ignored while the cell remains in the FROZEN state.
 
 In summary:
 
-| State         | Result     | Reusable? | Provenance [4] | Pending? | Default Clone |
-| ------------- | ---------- | --------- | -------------- | -------- | ------------- |
-| **WAITING**   | Tentative  | Maybe [1] | Valid          | Yes      | WAITING       |
-| **STALE**     | Useless    | No        | Valid          | Yes      | STALE         |
-| **RUNNING**   | Incomplete | No        | Invalid        | Yes      | STALE         |
-| **ERROR**     | Complete   | No        | Invalid        | No       | STALE         |
-| **CANCELLED** | Tentative  | Maybe [1] | Valid          | No       | WAITING       |
-| **DONE**      | Complete   | Yes       | Valid          | No       | DONE          |
-| **FROZEN**    | Complete   | Maybe [3] | Valid          | No       | FROZEN        |
+| State         | Reusable? | In Provenance [4] | Out Provenance | Pending? | Default Clone |
+| ------------- | --------- | ----------------- | -------------- | -------- | ------------- |
+| **WAITING**   | Maybe [1] | Valid             | Invalid        | Yes      | WAITING       |
+| **STALE**     | No        | Valid             | Invalid        | Yes      | STALE         |
+| **RUNNING**   | No        | Invalid           | Invalid        | Yes      | STALE         |
+| **ERROR**     | No        | Invalid           | Invalid        | No       | STALE         |
+| **CANCELLED** | Maybe [1] | Valid             | Invalid        | No       | WAITING       |
+| **DONE**      | Yes       | Valid             | Valid          | No       | DONE          |
+| **FROZEN**    | Maybe [3] | Valid             | Ignore (empty) | No       | FROZEN        |
 
 Notes:
 1. Cells in the WAITING or STALE states *may* have reusable results, but this is a non-local decision.  See Scheduler.updateCellState
@@ -79,4 +79,10 @@ Additionally, the following describe in-situ changes to the workflow.
 * **complete**: The affected cell moves to the DONE state.  All subsequent WAITING cells with a dependency on any outputs of the affected cell move to the STALE state.  All other WAITING cells prior to the first STALE cell move to the DONE state.  The first STALE cell moves to the RUNNING state.
 * **abort**: All cells in the WAITING, BLOCKED, STALE, and RUNNING states move to the CANCELLED state.  All cells originally in an invalid provenance state have their results cleared.
 * **error**: The affected cell moves to the ERROR state.  All subsequent cells in the WAITING, BLOCKED, STALE, and RUNNING states move to the CANCELLED state.  All cells originally in an invalid provenance state have their results cleared.
+
+### The Cell Update Algorithm
+
+This is implemented in Provenance.updateCellStates.
+
+TBD
 
