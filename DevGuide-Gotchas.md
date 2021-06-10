@@ -81,8 +81,8 @@ or
 DB.autoCommit { implicit s => /* your code goes here */ }
 ```
 
-**Gotcha**: Nested session creation is *verbotten*.  If you find code 
-myseriously hanging or getting SQL timeouts, you are creating a nested session.  
+**Gotcha**: Nested session creation is *verbotten*.  **If you find code 
+myseriously hanging or getting SQL timeouts, you are creating a nested session.**  
 
 The following guidelines apply with respect to session creation:
 
