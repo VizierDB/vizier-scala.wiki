@@ -28,6 +28,7 @@
 * [Sample](Cell-Sampling)
 
 ### Developer Guide
+* [Developer Set-up](Setting-up-a-Development-Environment)
 * [Vizier Architecture](Vizier-Architecture)
 * [Creating New Cells](DevGuide-Cells)
 * [Development "Gotchas"](DevGuide-Gotchas)
