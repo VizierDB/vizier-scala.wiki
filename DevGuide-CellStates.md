@@ -48,18 +48,24 @@ Cell states, and their **Result** are described as follows:
 
 In summary:
 
-| State         | Reusable? | In Provenance [4] | Out Provenance [4] | Pending? | Default Clone |
-| ------------- | --------- | ----------------- | ------------------ | -------- | ------------- |
-| **WAITING**   | Maybe [1] | Valid             | Invalid            | Yes      | WAITING       |
-| **STALE**     | No        | Valid             | Invalid            | Yes      | STALE         |
-| **RUNNING**   | No        | Invalid [5]       | Invalid            | Yes      | STALE         |
-| **ERROR**     | No        | Invalid [5]       | Invalid            | No       | STALE         |
-| **CANCELLED** | Maybe [1] | Valid             | Invalid            | No       | WAITING       |
-| **DONE**      | Yes       | Valid             | Valid              | No       | DONE          |
-| **FROZEN**    | Maybe [3] | Valid             | Ignore (empty)     | No       | FROZEN        |
+| State         | Reusable? | In Provenance | Out Provenance | Pending? | Default Clone |
+| ------------- | --------- | ------------- | -------------- | -------- | ------------- |
+| **WAITING**   | Maybe     | Valid         | Invalid        | Yes      | WAITING       |
+| **STALE**     | Maybe [1] | Valid         | Invalid        | Yes      | STALE         |
+| **RUNNING**   | No [2]    | Invalid [5]   | Invalid        | Yes      | STALE         |
+| **ERROR**     | No        | Invalid [5]   | Invalid        | No       | STALE         |
+| **CANCELLED** | Maybe     | Valid         | Invalid        | No       | WAITING       |
+| **DONE**      | Yes       | Valid         | Valid          | No       | DONE          |
+| **FROZEN**    | Maybe [3] | Valid         | Ignore (empty) | No       | FROZEN        |
+
+* **Reusable**: The result object, if the cell has one, can be re-used when the workflow is cloned.  States in the Maybe category must be assessed with Scheduler.updateCellState
+* **In Provenance**: Result objects for cells in valid input-provenance states have input provenance that can be safely used to assess whether the result object is reusable by Scheduler.updateCellState.  Cells in invalid input-provenance states are treated by Scheduler.updateCellState as if they have no result object (i.e., always recomputed).
+* **Out Provenance**: Result objects for cells in valid output-provenance states have output provenance that can safely be used to derive the artifact scope after the cell is executed.  Currently, cells in invalid output-provenance states stop the Scheduler.updateCellState algorithm, although once provenance prediction is added, it may be possible to proceed in limited circumstances.
+* **Pending?**: Cells in pending states will be modified by workflow execution.  Cells in non-pending (final) states will no longer change.
+* **Default Clone**: When the workflow is cloned, this is the state that each cell transitions to by default (see below for how each transition differs).
 
 Notes:
-1. Cells in the WAITING or STALE states *may* have reusable results, but this is a non-local decision.  See Scheduler.updateCellState
+1. Although a cell in the STALE state has a result object that has been computed to be invalid for that point in the workflow.  However, in principle, the result object has valid input provenance and could, under some circumstances, be re-used in the future.  Notably, it is completely safe to freeze a STALE cell without stripping its result object.
 2. Cells in the RUNNING state have invalid results until cell execution completes (whether successfully or not).  The result may be reusable once the cell enters the done state.
 3. Although FROZEN cells are never executed, it may be possible to re-use the cell state when the cell is thawed.  
 4. Input and output provenance validity assume that the cell has a result object.  Cells without result objects always have invalid input and output provenance.
