@@ -9,20 +9,20 @@ Because code execution is not instantaneous (or always successful), cells
 reach this point thorough the following state diagram:
 
 ```
-Clone or Thaw Cell                        Freeze Cell
-     \                                        |
-      v                                       V
-     WAITING --------------------> DONE     FROZEN
-   /    |                           ^
-  /     +--------------> CANCELLED  |
- |      |                      ^    |
- |      |               ERROR  |    |
- |      |                 ^    |    /
-  \     v                 |    |   /
-   `> STALE --> RUNNING --+----+--`
-        ^
-       /
-  New Cell or Clone cell in an ERROR, RUNNING, or STALE state
+Clone or Thaw Cell With 
+Valid Input Provenance
+  \
+   `-------> WAITING ------.
+                |           \
+W/ Invalid      V            |
+     Input -> STALE ---------+
+ Provenace      |            |
+                V            V
+             RUNNING --> CANCELLED
+                |    \
+                |     \
+                V      V 
+               DONE   ERROR
 ```
 
 We make a distinction between pending states (WAITING, BLOCKED, STALE, RUNNING)
