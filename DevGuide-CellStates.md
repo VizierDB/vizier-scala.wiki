@@ -13,16 +13,16 @@ Clone or Thaw Cell With
 Valid Input Provenance
   \
    `-------> WAITING ------.
-                |           \
-W/ Invalid      V            |
-     Input -> STALE ---------+
- Provenace      |            |
-                V            V
-             RUNNING --> CANCELLED
-                |    \
-                |     \
-                V      V 
-               DONE   ERROR
+               |           \
+W/O Valid      V            |
+    Input -> STALE ---------+
+Provenace      |            |
+               V            V
+            RUNNING --> CANCELLED
+               |    \
+               |     \
+               V      V 
+              DONE   ERROR
 ```
 
 We make a distinction between pending states (WAITING, BLOCKED, STALE, RUNNING)
