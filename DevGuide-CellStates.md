@@ -52,8 +52,8 @@ In summary:
 | ------------- | --------- | ------------- | -------------- | -------- | ------------- |
 | **WAITING**   | Maybe     | Valid         | Invalid        | Yes      | WAITING       |
 | **STALE**     | Maybe [1] | Valid         | Invalid        | Yes      | STALE         |
-| **RUNNING**   | No [2]    | Invalid [5]   | Invalid        | Yes      | STALE         |
-| **ERROR**     | No        | Invalid [5]   | Invalid        | No       | STALE         |
+| **RUNNING**   | No [2]    | Invalid [4]   | Invalid        | Yes      | STALE         |
+| **ERROR**     | No        | Invalid [4]   | Invalid        | No       | STALE         |
 | **CANCELLED** | Maybe     | Valid         | Invalid        | No       | WAITING       |
 | **DONE**      | Yes       | Valid         | Valid          | No       | DONE          |
 | **FROZEN**    | Maybe [3] | Valid         | Ignore (empty) | No       | FROZEN        |
@@ -68,8 +68,7 @@ Notes:
 1. Although a cell in the STALE state has a result object that has been computed to be invalid for that point in the workflow.  However, in principle, the result object has valid input provenance and could, under some circumstances, be re-used in the future.  Notably, it is completely safe to freeze a STALE cell without stripping its result object.
 2. Cells in the RUNNING state have invalid results until cell execution completes (whether successfully or not).  The result may be reusable once the cell enters the done state.
 3. Although FROZEN cells are never executed, it may be possible to re-use the cell state when the cell is thawed.  
-4. Input and output provenance validity assume that the cell has a result object.  Cells without result objects always have invalid input and output provenance.
-5. A cell in the RUNNING or ERROR state has a result object, but the input and output artifacts encoded in this result object do not completely describe the cell's provenance.  When transitioning/cloning a cell from this state into a state with a valid input provenance (e.g., ERROR → FROZEN), the result object MUST be cleared (with the exception of the RUNNING → DONE transition).
+4. A cell in the RUNNING or ERROR state has a result object, but the input and output artifacts encoded in this result object do not completely describe the cell's provenance.  When transitioning/cloning a cell from this state into a state with a valid input provenance (e.g., ERROR → FROZEN), the result object MUST be cleared (with the exception of the RUNNING → DONE transition).
 
 ### State Transitions
 The above table describes *default* cell behavior when the workflow is modified.  Each modification deviates from this behavior as follows:
