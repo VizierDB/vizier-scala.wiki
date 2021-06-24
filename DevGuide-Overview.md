@@ -20,7 +20,7 @@ sessions**; Instead mark methods with implicit session parameters where needed.
         * has many `Workflow`: A sequence of cells.
             * has many `Cell`: A module at a specific position in a workflow and any resulting execution state.
                 * has one `Module`: A command identifier coupled with a set of arguments to that command.  A single module may be shared by multiple cells.
-                * may have one `Result`: The outcome of executing a cell.  A single result may be shared by multiple cells.
+                * may have one `Result`: The outcome of executing a cell.  A single result may be shared by multiple cells.  See [here](DevGuide-CellStates) for more details.
                     * has many [Input]`ArtifactRef`: An artifact referenced in the execution of this cell.
                         * has one `Artifact`
                     * has many [Output]`ArtifactRef`: An artifact created by executing this cell.
