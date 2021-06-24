@@ -1,4 +1,4 @@
-Vizier uses two distinct data representations: Its standard catalog model, with the entities defined in `info.vizierdb.catalog._` and stored via JDBC, and a more portable export format, with entities defined in `info.vizierdb.export._`.  This document details the latter.
+Vizier uses two distinct data representations: Its standard catalog model, with the entities defined in `info.vizierdb.catalog._` and stored via JDBC, and a more portable export format, with entities defined in `info.vizierdb.export._`.  This document details the latter.  If you aren't already familiar with the catalog format, read [this](DevGuide-Overview#srcmainscalainfovizierdbcatalog) first.
 
 ## Export Version 1
 #### Identifiers (Project-local vs Export-local)
