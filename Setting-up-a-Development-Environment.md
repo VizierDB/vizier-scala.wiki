@@ -84,9 +84,9 @@ yarn install
 CORS restrictions default to only allowing Javascript connections back to the same host that provided the javascript.  To use React's development server along with Vizier, you'll need to start Vizier without these restrictions enabled.  In one shell (terminal window) run:
 ```sh
 cd vizier-scala # adjust path as needed
-sbt run --connect-from-any-host
+sbt run -- --connect-from-any-host
 ```
-If that doesn't work, you might have an older version of SBT. Try `sbt run -- --connect-from-any-host` with the extra `--`.
+(If you're using `sbt` in interactive mode, you won't need the `--`s.  Just use `run --connect-from-any-host)
 
 Then start the React development server in another shell:
 ```sh
