@@ -34,7 +34,7 @@ assigning specific `Module`s to (i) Their position in the workflow, and (ii) The
 little overcomplicated, but it is necessary.
 * A single `Module` may be re-used across workflows.  In principle, we could create a copy of the entire workflow every time we modify it, but apart from wasting space, this makes it *much* harder to track relationships between workflows.
 * A single `Result` may *also* be re-used across workflows (e.g., when we discover that a module's inputs --- `InputArtifactRef` that is --- remain unchanged).
-* Thus, `Cell` acts as a 3-way many/many relationship between `Workflow`, `Module` and `Result`.  Note that the `Result` relationship is optional (e.g., if we have not yet figured out whether the cell needs to be recomputed).  
+* Thus, `Cell` acts as a 3-way many/many relationship between `Workflow`, `Module` and `Result`.  Note that the `Result` relationship is optional (e.g., if we have not yet figured out whether the cell needs to be recomputed).   See [here](DevGuide-CellStates) for more details.
 
 The `Artifact` class is a little tricky for two reasons.  First, an `Artifact` can be of multiple types (see `types.ArtifactType`), dictating how the artifact behaves.  Second, two of these types are odd: 
 * An `ArtifactType.DATASET` does not live in Vizier, but rather in Mimir/Spark.  
