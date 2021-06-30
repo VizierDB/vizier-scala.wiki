@@ -15,7 +15,10 @@ Maven jars are versioned based on the version numbers in the `build.sbt` files o
 4. `sbt test` (already done automatically, but let's be extra safe)
 5. Push master to GitLab
 6. Await the "Success" email
-7. If a new version branch does not exist, create one and add the -SNAPSHOT marker for the next version.
+7. Add a version tag
+8. If a new version branch does not exist, create one and add the -SNAPSHOT marker for the next version.
+
+(Several of these steps can/should be automated)
 
 In general, make sure to release the repositories above **in-order**.  e.g., the Vizier release will fail if the corresponding Mimir-API release has not been published yet.
 
