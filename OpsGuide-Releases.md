@@ -31,3 +31,16 @@ In general, make sure to release the repositories above **in-order**.  e.g., the
 #### Docker
 
 TBD
+
+## Version Management Guidelines
+
+1. Version numbering conventions are as follows:
+   * Bump by 0.0.1: **bugfix version** (Bugfixes for a stable release; No new features)
+   * Bump by 0.1.0: **minor version** (New features; No API breaks)
+   * Bump by 1.0.0: **major version** (Something that could break an API/is not backwards compatible.  Avoid if possible, and always provide a migration path)
+2. At most **one** significant internal change/rewrite/rengineering effort per minor version.  Try to balance significant internal changes with low-hanging fruit features and bugfixes.
+3. Version milestones on the bug tracker should fall into one of the following categories:
+   * **Stable**: This version has been tested extensively and is ready for production use.  New tickets **must** be flagged *Bug*.  
+   * **Testing**: Development on this version has been completed, but it may not be ready for production use.  New tickets **must** be flagged *Bug*. At most one version should be in this state at a time.
+   * **Development**: This version is currently being developed.  No new tickets unless flagged *Bug* or accompanied by a pull request.  At most one version should be in this state at a time.
+   * **Next**: Development on this version has not yet started.
