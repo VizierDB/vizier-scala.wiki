@@ -31,3 +31,5 @@ A few distinguishing features:
    * [Developer Overview](DevGuide-Overview)
    * [The Cell State Model](DevGuide-CellStates)
    * [The Export Format](DevGuide-ExportFormat)
+7. Internal Documentation
+   * [Release Procedure](OpsGuide-Releases)
