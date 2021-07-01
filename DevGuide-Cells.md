@@ -10,7 +10,7 @@ Commands are managed by [info.vizierdb.commands.Commands](https://github.com/Viz
 A specific command is identified by the 2-part identifier: `package.command`
 
 ## Implementing Commands
-Each command includes the [info.vizierdb.commands.Command](https://github.com/VizierDB/vizier-scala/blob/master/src/main/scala/info/vizierdb/commands/Command.scala) trait, and should implement the following methods:
+A command is defined by an `object` that mixes in the [info.vizierdb.commands.Command](https://github.com/VizierDB/vizier-scala/blob/master/src/main/scala/info/vizierdb/commands/Command.scala) trait.  This trait requires implementations of the following methods:
 * `name`: The user-facing name of the command
 * `parameters`: A sequence of [info.vizierdb.commands.Parameter](https://github.com/VizierDB/vizier-scala/blob/master/src/main/scala/info/vizierdb/commands/Parameter.scala)s that describes the arguments to the command.
 * `format`: Generate a short string representation of the command that will be displayed in the notebook.
