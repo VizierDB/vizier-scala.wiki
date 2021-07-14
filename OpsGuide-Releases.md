@@ -1,27 +1,38 @@
+## Pre-Release
+
+Guidelines for a release:
+1. All issues in the unstable branch milestone are closed.
+2. The unstable branch has been in active use by testers/the canary server for at least a month.
+3. No new bug reports have been filed for at least 2 weeks.
+
 ## Release Artifacts
 
-#### Maven
-The standard JAR artifact distribution mechanic.  We maintain a maven repository at https://maven.mimirdb.info to which everything is published.  Specifically, jars need to be published for:
+#### Maven - Upstream
+The standard JAR artifact distribution mechanic.  We maintain a maven repository at https://maven.mimirdb.info to which everything is published.  Prior to the release process for Vizier, jars need to be published for upstream repositories.  (These should be published in-order, and artifact generation for both needs to be complete or there will be a build error)
 
 1. UBOdin/mimir-caveats
 2. UBOdin/mimir-api
-3. VizierDB/vizier-scala
 
-Maven jars are versioned based on the version numbers in the `build.sbt` files of the respective repositories.  During normal development, these should be at a `-SNAPSHOT` version (unless no changes have been made since the last Vizier release).  The release procedure for each individual repository is:
+Maven jars are versioned based on the version numbers in the `build.sbt` files of the respective repositories.  During normal development, these should be at a `-SNAPSHOT` version (unless no changes have been made since the last Vizier release).  
 
-1. Run `python scripts/fix_copyrights.py` (VizierDB/vizier-scala only)
-2. Remove the -SNAPSHOT marker and commit the version branch
-3. Approve the pull request to merge the version branch into master
-4. Locally pull the new master branch
-5. `sbt test` (already done automatically, but let's be extra safe)
-6. Push master to GitLab
-7. Await the "Success" email
-8. Add a version tag
-9. If a new version branch does not exist, create one and add the -SNAPSHOT marker for the next version.
+#### Maven - Vizier
 
-(Several of these steps can/should be automated)
+The release procedure for the Vizier repository is:
 
-In general, make sure to release the repositories above **in-order**.  e.g., the Vizier release will fail if the corresponding Mimir-API release has not been published yet.
+1. Run `python scripts/fix_copyrights.py` *(This ensures that all files have copyright tags)*
+2. Remove the -SNAPSHOT marker and commit the version branch. *(Any specific version without a -SNAPSHOT marker should only ever have a single repository commit)*
+3. Approve the pull request to merge the version branch. 
+4. Locally pull the new master branch.
+5. `sbt test` *(This is already done automatically, but let's be extra safe)*
+6. Push master to GitLab *(This triggers the release build)*
+7. Await the "Success" email *(Release successful; bootstrap and coursier installs are viable)*
+8. `wget https://maven.mimirdb.info/info/vizierdb/vizier & chmod +x vizier` *(Get a copy of the bootstrap binary)*
+9. Create a GitHub release using the bootstrap binary. *(This will create a version tag for the repository)*
+10. If a new version branch does not exist, create one and add the -SNAPSHOT marker for the next 0.0.1 version.
+11. Create and publish the docker build (see below).
+12. Close the active milestone and create a milestone and draft commit for the next 0.0.1 version.
+
+(TODO: Automate these steps)
 
 #### Bootstrap Launcher
 [Coursier](https://get-coursier.io/docs/cli-bootstrap) provides a bootstrap script, a small file containing the Coursier resolver that will fetch Vizier and its dependencies and run them.  The bootstrap file needs to be re-generated for each Vizier release.  GitLab takes care of this automatically during the release process for vizier-scala.
