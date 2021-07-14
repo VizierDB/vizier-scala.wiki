@@ -9,14 +9,15 @@ The standard JAR artifact distribution mechanic.  We maintain a maven repository
 
 Maven jars are versioned based on the version numbers in the `build.sbt` files of the respective repositories.  During normal development, these should be at a `-SNAPSHOT` version (unless no changes have been made since the last Vizier release).  The release procedure for each individual repository is:
 
-1. Remove the -SNAPSHOT marker and commit the version branch
-2. Approve the pull request to merge the version branch into master
-3. Locally pull the new master branch
-4. `sbt test` (already done automatically, but let's be extra safe)
-5. Push master to GitLab
-6. Await the "Success" email
-7. Add a version tag
-8. If a new version branch does not exist, create one and add the -SNAPSHOT marker for the next version.
+1. Run `python scripts/fix_copyrights.py` (VizierDB/vizier-scala only)
+2. Remove the -SNAPSHOT marker and commit the version branch
+3. Approve the pull request to merge the version branch into master
+4. Locally pull the new master branch
+5. `sbt test` (already done automatically, but let's be extra safe)
+6. Push master to GitLab
+7. Await the "Success" email
+8. Add a version tag
+9. If a new version branch does not exist, create one and add the -SNAPSHOT marker for the next version.
 
 (Several of these steps can/should be automated)
 
@@ -30,7 +31,11 @@ In general, make sure to release the repositories above **in-order**.  e.g., the
 
 #### Docker
 
-TBD
+```
+sbt checkout
+bash 'cd upstream/docker;git pull'
+python3 script/build_docker.py # may require a sudo; `usermod -aG docker` if so
+```
 
 ## Version Management Guidelines
 
@@ -38,7 +43,7 @@ TBD
 Version numbering conventions are as follows:
 * Bump by 0.0.1: **bugfix version** (Bugfixes for a stable release; No new features)
 * Bump by 0.1.0: **minor version** (New features; No API breaks)
-* Bump by 1.0.0: **major version** (Something that could break an API/is not backwards compatible.  Avoid if possible, and always provide a migration path)
+* Bump by 1.0.0: **major version** (Something that could break an API/is not backwards compatible.  Avoid if possible, and always provide a migration path for old data)
 
 #### Milestone Categories
 
