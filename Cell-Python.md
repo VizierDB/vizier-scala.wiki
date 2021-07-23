@@ -64,9 +64,12 @@ These are the elements of `ds.columns`
 * `col.data_type`: The type affinity of the column `col`.
 
 ##### Row Handle Methods
-These are the elements of `ds.rows`.  **Note: ** changes to values (e.g., `set_value`) will not be persisted until you call `update_dataset` or `create_dataset` as described above.
+These are the elements of `ds.rows`.  **Note:** changes to values (e.g., `set_value`) will not be persisted until you call `update_dataset` or `create_dataset` as described above.
 
 * `row.get_value( col_name )`: Retrieve the value of the specified column `col_name` on the row `row`.
 * `row[col_name]` or `row[col_index]`: Equivalent to calling `get_value`.
 * `row.set_value( col_name, value )`: Update the value of `col_name` on the row `row` to `row`
 * `row[col_name] = value`: Equivalent to calling `set_value`.
+* `row.identifier`: (read-only) A unique identifier for the row
+* `row.caveats`: (read-only) An array of `bool`s that are true if the column at the corresponding index is caveatted.
+* `row.row_caveat`: (read-only) A `bool` that is true if the row is caveatted.
