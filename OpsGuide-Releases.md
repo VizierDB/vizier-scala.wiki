@@ -20,17 +20,18 @@ Maven jars are versioned based on the version numbers in the `build.sbt` files o
 The release procedure for the Vizier repository is:
 
 1. Run `python scripts/fix_copyrights.py` *(This ensures that all files have copyright tags)*
-2. Remove the -SNAPSHOT marker and commit the version branch. *(Any specific version without a -SNAPSHOT marker should only ever have a single repository commit)*
-3. Approve the pull request to merge the version branch. 
-4. Locally pull the new master branch.
-5. `sbt test` *(This is already done automatically, but let's be extra safe)*
-6. Push master to GitLab *(This triggers the release build)*
-7. Await the "Success" email *(Release successful; bootstrap and coursier installs are viable)*
-8. `wget https://maven.mimirdb.info/info/vizierdb/vizier & chmod +x vizier` *(Get a copy of the bootstrap binary)*
-9. Create a GitHub release using the bootstrap binary. *(This will create a version tag for the repository)*
-10. If a new version branch does not exist, create one and add the -SNAPSHOT marker for the next 0.0.1 version.
-11. Create and publish the docker build (see below).
-12. Close the active milestone and create a milestone and draft commit for the next 0.0.1 version.
+2. Update `info.vizierdb.Config` to have the correct version number.
+3. Remove the -SNAPSHOT marker and commit the version branch. *(Any specific version without a -SNAPSHOT marker should only ever have a single repository commit)*
+4. Approve the pull request to merge the version branch. 
+5. Locally pull the new master branch.
+6. `sbt test` *(This is already done automatically, but let's be extra safe)*
+7. Push master to GitLab *(This triggers the release build)*
+8. Await the "Success" email *(Release successful; bootstrap and coursier installs are viable)*
+9. `wget https://maven.mimirdb.info/info/vizierdb/vizier & chmod +x vizier` *(Get a copy of the bootstrap binary)*
+10. Create a GitHub release using the bootstrap binary. *(This will create a version tag for the repository)*
+11. If a new version branch does not exist, create one and add the -SNAPSHOT marker for the next 0.0.1 version.
+12. Create and publish the docker build (see below).
+13. Close the active milestone and create a milestone and draft commit for the next 0.0.1 version.
 
 (TODO: Automate these steps)
 
