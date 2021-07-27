@@ -12,7 +12,7 @@ These instructions were tested on Linux Mint 19, Debian Bullseye, and Ubuntu 20.
 
 #### Install pyenv and python3
 
-See instructions [here](https://github.com/pyenv/pyenv), plus installing libraries for bd2, sqlite3, and readline.
+See instructions [here](https://github.com/pyenv/pyenv), plus installing libraries for bz2, sqlite3, and readline.
 ```sh
 sudo apt install libbz2-dev libsqlite3-dev libreadline-dev
 git clone https://github.com/pyenv/pyenv.git ~/.pyenv
