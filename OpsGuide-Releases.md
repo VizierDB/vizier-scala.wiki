@@ -27,7 +27,7 @@ The release procedure for the Vizier repository is:
 6. `sbt test` *(This is already done automatically, but let's be extra safe)*
 7. Push master to GitLab *(This triggers the release build)*
 8. Await the "Success" email *(Release successful; bootstrap and coursier installs are viable)*
-9. `wget https://maven.mimirdb.info/info/vizierdb/vizier & chmod +x vizier` *(Get a copy of the bootstrap binary)*
+9. `wget https://maven.mimirdb.info/info/vizierdb/vizier && chmod +x vizier` *(Get a copy of the bootstrap binary)*
 10. Create a GitHub release using the bootstrap binary. *(This will create a version tag for the repository)*
 11. If a new version branch does not exist, create one and add the -SNAPSHOT marker for the next 0.0.1 version.
 12. Create and publish the docker build (see below).
