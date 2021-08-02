@@ -23,6 +23,8 @@ source ~/.bashrc
 pyenv install 3.7.4
 ```
 
+PyEnv maintains a [common build problems](https://github.com/pyenv/pyenv/wiki/Common-build-problems) page with guidance on how to resolve issues during this step.
+
 #### Install sbt
 
 See instructions [here](https://www.scala-sbt.org/download.html).  The following commands install SBT in `/opt/sbt`.
