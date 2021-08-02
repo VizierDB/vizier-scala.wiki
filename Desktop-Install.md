@@ -9,7 +9,7 @@ $> pip3 install setuptools wheel
 
 ### macOS
 
-You will need to download and install [Java JDK-8](https://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html) (v9 or higher will not work with Spark)
+For best results install [Java JDK-8](https://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html).  If you have a later JDK installed, you'll get an IllegalAccessException warning on startup, and Apache Arrow support will not work.
 
 ##### With Homebrew
 ```
@@ -65,9 +65,13 @@ $> coursier uninstall vizier
 $> rm -r ~/.cache/coursier
 ```
 
-#### Why don't you support Java 11?
+#### Why don't you fully support Java 11?
 
-Spark, which we use for most data processing, [does not currently support Java JRE 9 or later](https://issues.apache.org/jira/browse/SPARK-24417).  We plan to add support for Java 11 as soon as Spark does.
+Spark, which we use for most data processing, [has only limited support for Java JRE 9 or later](https://issues.apache.org/jira/browse/SPARK-24417).  Vizier is generally usable on Java9+, with a few exceptions (Tested on Java 11):
+- Apache Arrow support in Python (i.e., Pandas/Vizier integration via `vizierdb.get_dataframe`) does not work in Java 9+
+- Running on a v9+ JVM, Vizier dumps out an `IllegalArgumentException`.  This is just a warning, you can continue to use Vizier normally.
+
+If necessary, you can download Java JRE 8 from [here](https://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html).  Note that Java does allow you to have multiple JREs installed at the same time by setting the `JAVA_HOME` environment variable.
 
 #### ~Why don't you support Python 3?~
 
@@ -76,4 +80,4 @@ Spark, which we use for most data processing, [does not currently support Java J
 
 #### I get a bunch of goop saying "java.lang.IllegalArgumentException"
 
-Spark [does not support Java JRE 9 or later](https://issues.apache.org/jira/browse/SPARK-24417).  You need Java JRE 8 installed (note that you can have multiple JREs installed at the same time).  You can download Java JRE 8 from [here](https://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html).
+Spark [has limited support for Java JRE 9 or later](https://issues.apache.org/jira/browse/SPARK-24417).  This message is only a warning and can usually be ignored, however see above as to why we do not support Java 11.
