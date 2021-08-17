@@ -50,7 +50,7 @@ pip3 install -r src/main/resources/requirements.txt
 
 #### Upstream Dependencies
 
-If you plan to do any development work with upstream packages (Mimir, Caveats, and/or the UI), check these out now as well.
+If you plan to do any development work with upstream packages (Mimir, Caveats, and/or the UI), check these out now as well. **Note that this only works if you have ssh access to your github account and will fail silently otherwise. If checkout fails to checkout git repositories into `./upstream`, then make sure that you register an ssh key with your github account.**
 
 ```sh
 cd vizier-scala # adjust path as needed
@@ -104,4 +104,3 @@ To rebuild the UI and deploy it into the Vizier source tree, run the following s
 cd vizier-scala # adjust path as needed
 python3 scripts/build_ui.py
 ```
-
