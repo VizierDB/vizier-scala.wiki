@@ -33,15 +33,43 @@ Clicking on the "Show Code Snippets" button below the Python cell will bring up 
 Each Python cell starts with a `vizierdb` already loaded, which allows you to access Vizier datsaets.
 
 ##### VizierDB Methods
-* `ds = vizierdb.get_dataset(ds_name)`: Get a handle to Vizier dataset with the specified name `ds_name` (case sensitive).
-* `vizierdb.update_dataset(ds_name, ds)`: Replace the existing dataset named `ds_name` with the data referenced by the handle `ds`, including any changes applied to `ds`.  Throws an error if `ds_name` is not a valid dataset name.
-* `vizierdb.create_dataset(ds_name, ds)`: Create a new dataset named `ds_name` with the data referenced by the handle `ds`, including any changes applied to `ds`.  Throws an error if `ds_name` is already a valid dataset name.
-* `vizierdb.rename_dataset(ds_name, ds_new_name)`: Rename the existing dataset `ds_name` to `ds_new_name`.
-* `vizierdb.drop_dataset(ds_name)`: Hide the specified dataset from subsequent cells.
-* `vizierdb.export_pickle( x, name )`: Export a value using python's `pickle` library.  Later cells can refer to this variable by `name`.
+* `vizierdb.show(object: Any, [mime_type:str], [force_to_string:bool])` (Always aliased to just `show`) Display the provided object as a cell message.  Vizier uses the object type to make a best effort to convert the provided object into something that can be formatted nicely.  If force_to_string is true (default false), the object will be converted to a string first.  If mime_type is set, no post-processing will be done on object.  If it is not set, the object will be rendered as follows:
+    * **DatasetClient**: Render the dataset natively in vizier.
+    * **Bokeh Layouts**, **Matplotlib Figures**, and **Matplotlib Axes**: Plots are rendered to HTML/SVG before being displayed.
+    * **list**: One list element per line
+    * **Any object with a __repr_html__ method**: The result of calling __repr_html__ is used.
+    * **... otherwise**: The object will be convered to a string and rendered as plain text (equivalent to `print(str(object))`)
+* `vizierdb.show_html(html: str)`: Display the provided html text as a cell message.
+* `vizierdb[artifact_name:str]`: Get a handle to a vizier artifact automatically based on the artifact type:
+    * **Parameter**: The equivalent python primitive value (equivalent to calling `vizierdb.get_parameter`)
+    * **Dataset**: A Dataset object, as detailed below (equivalent to calling `vizierdb.get_dataset`)
+    * **Pickle**: The Pickled python object (equivalent to calling `vizierdb.get_pickle`)
+    * **Module**: The python function or class (equivalent to calling `vizierdb.get_module`)
+    * **File**: A FileClient object, as detailed below (equivalent to calling `vizierdb.get_file`)
+* `vizierdb.new_dataset() -> DatasetClient`: Get a handle to a new, empty Vizier dataset.
+* `vizierdb.get_dataset(ds_name:str) -> DatasetClient`: Get a handle to Vizier dataset with the specified name `ds_name` (case sensitive).
+* `vizierdb.update_dataset(ds_name:str, ds:DatasetClient) -> DatasetClient`: Replace the existing dataset named `ds_name` with the data referenced by the handle `ds`, including any changes applied to `ds`.  Throws an error if `ds_name` is not a valid dataset name.
+* `vizierdb.create_dataset(ds_name:str, ds:DatasetClient)`: Create a new dataset named `ds_name` with the data referenced by the handle `ds`, including any changes applied to `ds`.  Throws an error if `ds_name` is already a valid dataset name.
+* `vizierdb.rename_dataset(ds_name:str, ds_new_name:str)`: Rename the existing dataset `ds_name` to `ds_new_name`.
+* `vizierdb.drop_dataset(ds_name:str)`: Hide the specified dataset from subsequent cells.
+
+* `vizierdb.get_data_frame(ds_name:str)`: Retrieve the provided dataset as a Pandas dataframe using Apache arrow.  (**This function is currently unsupported on JVM versions 1.9 or higher due to a Spark incompatibility**)
+* `vizierdb.save_data_frame(ds_name:str, df:pd.DataFrame)`: Save the provided Pandas dataframe as a Vizier dataset artifact.  The dataframe will be serialized to a Parquet dataset before saving.
+
+* `vizierdb.get_parameter(parameter_name:str) -> Any`: Get the parameter artifact with the specified name.
+
+* `vizierdb.get_file(name: str, [binary_mode: boolean]) -> FileClient`: Retrieve the specified file artifact.  Optionally open the file as a binary file.
+* `vizierdb.create_file(artifact_name:str, [filename: Optional[str]], [mime_type: str], [binary_mode: bool]) -> FileClient`: Create a new file artifact and return a writeable FileClient object representing it.  Optionally override the filename or mime_type properties for the file, and optionally open the file object in binary mode.  If the filename property is not specified, the artifact name will be used instead.  If the mime_type property is not specified "text/plain" will be used instead.
+* `vizierdb.import_file(path: str, [artifact_name: Optional[str]], [filename: Optional[str]], [mime_type: str], [buffer_size: int]) -> FileClient`: Create a new file artifact by importing a file in the local filesystem.  The artifact name may be overridden, but defaults to the file name portion of the path. The Filename parameter is set from the file name portion of the path and may likewise be overridden.  If the mime_type of the file is not provided, it defaults to "text/plain".  
+
+* `vizierdb.get_pickle(name) -> Any`: Retrieve the specified artifact as an object pickled previously by `export_pickle`.
+* `vizierdb.export_pickle(x:Any, parameter_name:str)`: Export a value using python's `pickle` library.  Later cells can refer to this variable by `name`.
+
+* `vizierdb.get_module(module_name)`: Get the module artifact with the specified name.
 * `vizierdb.export_module( x[, return_type={int,str,float,bool}] )`: Export a variable, class, or function.  The variable, class, or function will be visible in subsequent python cells. A dependency will be created to subsequent cells that reference the variable, class, or function, triggering re-execution if this cell is re-run.  If the exported element is a function, the function can [also be called as a UDF in SQL cells](https://github.com/VizierDB/web-ui/issues/225).  If used in this way, you can pass a `return_type` argument to control the output type of the UDF (string is the default).
 
-  **Note on `export_module`**: Each python cell runs in a fresh interpreter.  As a result, unlike Jupyter, `export_module` is analogous to creating a library file that is `import`ed into all subsequent cells.  It is recommended that you not put expensive initialization code in the class, function, or variable definition, as this code will be run anew in every cell. 
+
+**Note on `export_module`**: Each python cell runs in a fresh interpreter.  As a result, unlike Jupyter, `export_module` is analogous to creating a library file that is `import`ed into all subsequent cells.  It is recommended that you not put expensive initialization code in the class, function, or variable definition, as this code will be run anew in every cell. 
 
 
 ##### Dataset Handle Methods
