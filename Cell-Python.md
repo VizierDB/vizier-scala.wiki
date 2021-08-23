@@ -1,6 +1,6 @@
 ## TL;DR
 
-Unlike Jupyter, **variables and imports from one cell are not available in later cells by default**.  To pass information from one cell to another, create a dataset or export a variable using the `vizierdb` object.
+Unlike Jupyter, **variables and imports from one cell are not available in later cells by default**.  To pass information from one cell to another, see the documentation for `vizierdb[]=` below.
 
 # The Python Cell
 ## Python
