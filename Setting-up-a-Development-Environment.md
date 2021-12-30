@@ -43,7 +43,7 @@ export PATH="$PATH:/opt/sbt/bin"
 The following commands checkout vizier and its python dependencies
 
 ```sh
-git clone https://github.com/VizierDB/vizier-scala.git
+git clone https://github.com/VizierDB/vizier-scala.git -b v1.2
 cd vizier-scala
 pip3 install -r src/main/resources/requirements.txt
 ```
