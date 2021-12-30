@@ -46,17 +46,8 @@ The following commands checkout vizier and its python dependencies
 git clone https://github.com/VizierDB/vizier-scala.git -b v1.2
 cd vizier-scala
 pip3 install -r src/main/resources/requirements.txt
-```
-
-#### Upstream Dependencies
-
-If you plan to do any development work with upstream packages (Mimir, Caveats, and/or the UI), check these out now as well. **Note that this only works if you have ssh access to your github account and will fail silently otherwise. If checkout fails to checkout git repositories into `./upstream`, then make sure that you register an ssh key with your github account.**
-
-```sh
-cd vizier-scala # adjust path as needed
 sbt checkout
 ```
-
 #### Other Useful Hints for Scala Development
 * SBT can be painfully slow.  Just type `sbt` to get into interactive mode... it's a bit faster.
 * If that's not fast enough, try [bloop](https://scalacenter.github.io/bloop/).  It requires a little more setup, but makes compiling a lot smoother.
