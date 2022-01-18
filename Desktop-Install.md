@@ -2,9 +2,9 @@
 
 ### Ubuntu
 
-```
-$> sudo apt install python3 python3-pip openjdk-8-jre
-$> pip3 install setuptools wheel
+```bash
+sudo apt install python3 python3-pip openjdk-8-jre
+pip3 install setuptools wheel
 ```
 
 ### macOS
@@ -12,48 +12,48 @@ $> pip3 install setuptools wheel
 For best results install [Java JDK-8](https://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html).  If you have a later JDK installed, you'll get an IllegalAccessException warning on startup, and Apache Arrow support will not work.
 
 ##### With Homebrew
-```
-$> brew install python 
-$> pip3 install setuptools wheel
+```bash
+brew install python 
+pip3 install setuptools wheel
 ```
 
 ##### With MacPorts
-```
-$> sudo port install py34-pip
-$> pip3 install setuptools wheel
+```bash
+sudo port install py37-pip
+pip3 install setuptools wheel
 ```
 
 ### Windows 10
 [Enable Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/install-win10)
 
 [Install bash](https://www.microsoft.com/en-us/p/ubuntu/9nblggh4msv6?activetab=pivot:overviewtab)
-```
-$> sudo apt install python3 openjdk-8-jre-headless
-$> ln -s /usr/bin/python3 /usr/local/bin/python
-$> curl https://bootstrap.pypa.io/get-pip.py -o get-pip.py
-$> python get-pip.py
+```bash
+sudo apt install python3 openjdk-8-jre-headless
+ln -s /usr/bin/python3 /usr/local/bin/python
+curl https://bootstrap.pypa.io/get-pip.py -o get-pip.py
+python get-pip.py
 ```
 -----
 
 ## Install Vizier
 
 #### Using [coursier](https://get-coursier.io/)
-```
-$> coursier install vizier --channel https://vizierdb.info/coursier.json
+```bash
+coursier install vizier --channel https://vizierdb.info/coursier.json
 ```
 You may need to add your user bin directory (typically `~/.local/bin`) to your `PATH` environment variable
 
 #### Or using Bootstrap
+```bash
+wget https://maven.mimirdb.info/info/vizierdb/vizier
+chmod +x vizier
+if [ -d /usr/local/bin ] ; then sudo cp vizier /usr/local/bin/vizier; else sudo cp vizier /usr/bin/vizier; fi
 ```
-$> wget https://maven.mimirdb.info/info/vizierdb/vizier
-$> chmod +x vizier
-$> if [ -d /usr/local/bin ] ; then sudo cp vizier /usr/local/bin/vizier; else sudo cp vizier /usr/bin/vizier; fi
-```
-(Or move the `vizier` binary it to any other bin directory in your path)
+(The last line installs vizier into `/usr/local/bin` if it exists and `/usr/bin` otherwise.  Adjust the last line as needed if you prefer your binaries elsewhere)
 
 ## Run
-```
-$> vizier
+```bash
+vizier
 ```
 
 -----
@@ -61,9 +61,9 @@ $> vizier
 ## FAQ
 
 #### How do I uninstall Vizier?
-```
-$> coursier uninstall vizier
-$> rm -r ~/.cache/coursier
+```bash
+coursier uninstall vizier
+rm -r ~/.cache/coursier
 ```
 
 #### Why don't you fully support Java 11?
