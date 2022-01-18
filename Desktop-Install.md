@@ -47,8 +47,9 @@ You may need to add your user bin directory (typically `~/.local/bin`) to your `
 ```
 $> wget https://maven.mimirdb.info/info/vizierdb/vizier
 $> chmod +x vizier
-$> mv vizier [your favourite bin directory]
+$> if [ -d /usr/local/bin ] ; then sudo cp vizier /usr/local/bin/vizier; else sudo cp vizier /usr/bin/vizier; fi
 ```
+(Or move the `vizier` binary it to any other bin directory in your path)
 
 ## Run
 ```
