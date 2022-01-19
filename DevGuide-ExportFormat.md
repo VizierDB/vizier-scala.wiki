@@ -43,8 +43,8 @@ The `project.json` file contains a single object with fields as follows:
       * `id`: The export-local identifier of the Command ("Module" in vizier-scala).  Multiple Modules ("Cells" in vizier-scala) may have the same Command ("Module" in vizier-scala).  If multiple Command ("Module" in vizier-scala) objects appear with the same `id`, the remaining fields MUST be identical as well. 
       * `packageId`: The name of the package.
       * `commandId`: The name of the command.
-      * `arguments`: An array of **Properties** Objects that encode the module arguments.  **Properties* objects have schema: 
-         * `key`: The identifier of a command argument
+      * `arguments`: An array of **Arguments** Objects that encode the module arguments.  **Arguments* objects have schema: 
+         * `id`: The identifier of a command argument
          * `value`: The value of a command argument
       * `revisionOfId`: The export-local identifier of the Command ("Module" in vizier-scala) that this command was derived from in a prior revision of a workflow.
       * `properties`: Ignored by the importer.
