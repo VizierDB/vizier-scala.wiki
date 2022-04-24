@@ -78,7 +78,10 @@ If necessary, you can download Java JRE 8 from [here](https://www.oracle.com/tec
 
 ~We're [working on it](https://github.com/VizierDB/web-api-async/issues/5).~
 
-
 #### I get a bunch of goop saying "java.lang.IllegalArgumentException"
 
 Spark [has limited support for Java JRE 9 or later](https://issues.apache.org/jira/browse/SPARK-24417).  This message is only a warning and can usually be ignored, however see above as to why we do not support Java 11.
+
+#### I can't connect to Vizier when running under WSL 2
+
+[WSL2 runs a separate TCP stack](https://github.com/microsoft/WSL/issues/4150) that is NAT-bridged to the main windows environment. See [here](https://github.com/microsoft/WSL/issues/4150#issuecomment-504209723) for a possible workaround (make sure to include port `5000` in the list in the script).
