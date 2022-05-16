@@ -26,6 +26,7 @@ A few distinguishing features:
    * Using [Lens Cells](Cell-Lenses)
    * Using [Sampling Cells](Cell-Sampling)
 6. Hack on Vizier with a [Development Environment](Setting-up-a-Development-Environment)
+   * [Vizier's Architecture](Vizier-Architecture)
    * [Create new Cell Types](DevGuide-Cells)
    * [Development "Gotchas"](DevGuide-Gotchas)
    * [Developer Overview](DevGuide-Overview)
