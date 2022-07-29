@@ -3,7 +3,7 @@
 </center>
 
 ### Chat
-* [Matrix](https://matrix.to/#/#vizier:chat.odin.cse.buffalo.edu)
+* [Matrix](https://matrix.to/#/#vizier:matrix.cse.buffalo.edu)
 * [Gitter](https://gitter.im/VizierDB/community)
 
 ### Getting Started
