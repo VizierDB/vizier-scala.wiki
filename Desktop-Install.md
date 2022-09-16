@@ -3,9 +3,11 @@
 ### Ubuntu
 
 ```bash
-sudo apt install python3 python3-pip openjdk-8-jre
+sudo apt install python3 python3-pip openjdk-8-jre xdg-utils
 pip3 install setuptools wheel
 ```
+
+if `openjdk-8-jre` is not available, you can use `openjdk-11-jre`
 
 ### macOS
 
