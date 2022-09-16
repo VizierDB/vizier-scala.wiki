@@ -7,7 +7,8 @@ sudo apt install python3 python3-pip openjdk-8-jre xdg-utils
 pip3 install setuptools wheel
 ```
 
-if `openjdk-8-jre` is not available, you can use `openjdk-11-jre`
+* If `openjdk-8-jre` is not available, you can use `openjdk-11-jre`
+* If `xdg-utils` is not available in your distribution, you may get an error when launching vizier and will need to manually open the provided URL in a browser, but it is not critical.
 
 ### macOS
 
