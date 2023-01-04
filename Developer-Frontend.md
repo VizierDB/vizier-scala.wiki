@@ -35,6 +35,32 @@ With the includes set up as they are throughout the document, you can generally 
 
 ## Scala.Rx
 
-The goal of Rx is to allow developers to provide a single, hierarchical translation of the internal state of an application to the way that state is presented visually.  As the internal state is updated, Rx figures out which parts of the visual presentation need to be updated and dynamically regenerates those (and only those) components.
+**[ [Main Documentation](https://github.com/lihaoyi/scala.rx/#basic-usage) ]**
+
+The goal of Rx is to allow developers to provide a single, hierarchical translation of the internal state of an application to the way that state is presented visually.  As the internal state is updated, Rx figures out which parts of the visual presentation need to be updated and dynamically regenerates those (and only those) components.  This is analogous to React and similar frameworks for Javascript, but (i) doesn't force developers to couple reactive behavior into a dom node, and (ii) does a lot of the heavy lifting at compile time, eliminating the need for a shadow dom.
+
+The fundamental building block is the reactive value.  A value `foo: Rx[Foo]` (i.e., of type `Rx[Foo]`) is a 'reactive Foo', and has the following methods:
+
+* `foo.now()`: Retrieve the *current* value of `foo`.
+* `foo.map(transform)`: Generate a new reactive object that sets its value whenever `foo` changes to the result of `transform(foo.now())`.  Note that transform is often defined by an inline function (e.g., `foo.map( value => ??? )`)
+
+For example, we could use map translate a reactive counter to a reactive dom node:
+```
+val counter: Rx[Int] = ??? /* this comes from outside */
+
+val domCounter: Rx[dom.html.Element] = 
+  counter.map { currentValue => p( "The counter is now: ", currentValue.toString ).render }
+```
+
+In situations where it's necessary to combine values from multiple reactive sources, there's a convenience Rx block.
+```
+val counterA: Rx[Int] = ???
+val counterB: Rx[Int] = ???
+
+val domNode: Rx[dom.html.Element] =
+  Rx {
+    p( "Counter A is now; 
+  }
 
 
+There's a handful of others (Including many of the collection methods: `fold`, `flatten`, etc...), but these two are the big ones.  
