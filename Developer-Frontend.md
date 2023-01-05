@@ -44,7 +44,9 @@ The fundamental building block is the reactive value.  A value `foo: Rx[Foo]` (i
 * `foo.now()`: Retrieve the *current* value of `foo`.
 * `foo.map(transform)`: Generate a new reactive object that sets its value whenever `foo` changes to the result of `transform(foo.now())`.  Note that transform is often defined by an inline function (e.g., `foo.map( value => ??? )`)
 
-For example, we could use map translate a reactive counter to a reactive dom node:
+All of the above types (except for attributes) are collectively referred to by ScalaTags as HTML `Frag` (ments). 
+
+For example, we could use map translate a reactive counter to a reactive dom node for a **p**aragraph tag.
 ```
 val counter: Rx[Int] = ??? /* this comes from outside */
 
@@ -59,8 +61,67 @@ val counterB: Rx[Int] = ???
 
 val domNode: Rx[dom.html.Element] =
   Rx {
-    p( "Counter A is now; 
+    div(
+      p( "Counter A is now: ", counterA() ),
+      p( "Counter B is now: ", counterB() ),
+    ).render
   }
+```
 
+If the value of either `counterA` or `counterB` is updated, the value of `domNode` will also change.  Note the parenthesis after the variable reference (instead of `.now()`)
 
-There's a handful of others (Including many of the collection methods: `fold`, `flatten`, etc...), but these two are the big ones.  
+There's a handful of others (Including many of the collection methods: `fold`, `flatten`, etc...), but `map` and `now` are the big ones.  
+
+#### Starting an Rx (Var)
+
+The Rx library provides a class called `Var` that provides an initial state for `Rx`s.  Vars are initialized and updated as follows:
+```
+val counterA: Var[Int] = Var[Int](1)
+
+counterA() = 2
+
+counterA() = counterA.now() + 1
+```
+
+Note the parenthesis in the `() =` syntax for assignment.  Yes... it's awkward.
+
+Also note the use of `.now()` to get the current value prior to incrementing.  
+
+#### Vizier's Extensions to Rx
+
+Rx does not handle lists well.  For vizier, we implemented a simple set of Rx-like primitives to support lists: [RxBuffer](https://github.com/VizierDB/vizier-scala/blob/v2.0/vizier/ui/src/info/vizierdb/ui/rxExtras/RxBuffer.scala).  Documentation TBD, consult Oliver with questions for now.
+
+#### Integration with ScalaTags
+
+If you add the following import:
+```
+import info.vizierdb.ui.rxExtras.implicits._
+```
+
+Then through the magic of Scala, every object of type `Rx[Frag]` (remember, Frag is any dom node or ScalaTag) will gain a new method: `reactive`.  This method generates and returns a dom node that will consistently be updated whenever the Rx is updated.  So, for example:
+
+```
+val counterA: Rx[Int] = ???
+val counterB: Rx[Int] = ???
+
+val domNode: dom.html.Element =
+  Rx {
+    div(
+      p( "Counter A is now: ", counterA() ),
+      p( "Counter B is now: ", counterB() ),
+    )
+  }.reactive
+```
+
+If the above example were inserted into the dom (HTML) of a page, then Rx would re-render the entire counter summary text every time either of the counters gets updated.  This is a bit inefficient, since *everything* gets updated. The following updates only the subtree that changes:
+```
+val domNode: dom.html.Element =
+  div(
+    Rx { p( "Counter A is now: ", counterA() ) }.reactive,
+    Rx { p( "Counter B is now: ", counterB() ) }.reactive,
+  ).render
+```
+
+#### Ownership
+
+Rx messes with garbage collection, and the way around that is for Rx to explicitly associate each Rx with a specific object.  When the object associated with an Rx is garbage collected, the Rx itself will be decoupled from its data source so that it too can be garbage collected.  The short of it is that if you start seeing errors of the form `no implicit Owner in scope`, talk to a senior Vizier dev.
