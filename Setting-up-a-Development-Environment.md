@@ -1,14 +1,8 @@
 ## Setup
 
-These instructions were tested on Linux Mint 19, Debian Bullseye, and Ubuntu 20.04 LTS, and should be viable for any ubuntu/debian based distribution of Linux.
+**Note: These instructions describe how to set up a 2.x development environment.  Look at the history of this page if you need instructions for 1.x**
 
-<!-- #### Install Java -->
-
-<!-- You need to make sure that you have a compatible Java version-->
-
-<!-- ```sh -->
-<!-- ``` -->
-
+These instructions were tested on Debian Bullseye and Ubuntu 21.04 LTS, and should be viable for any ubuntu/debian based distribution of Linux.
 
 #### Install pyenv and python3
 
@@ -20,21 +14,18 @@ echo 'export PYENV_ROOT="$HOME/.pyenv"' >> ~/.bashrc
 echo 'export PATH="$PYENV_ROOT/bin:$PATH"' >> ~/.bashrc
 echo -e 'if command -v pyenv 1>/dev/null 2>&1; then\n  eval "$(pyenv init -)"\nfi' >> ~/.bashrc
 source ~/.bashrc
-pyenv install 3.7.4
+pyenv install 3.9.5
 ```
 
 PyEnv maintains a [common build problems](https://github.com/pyenv/pyenv/wiki/Common-build-problems) page with guidance on how to resolve issues during this step.
 
-#### Install sbt
+#### Install Scala via Coursier
 
-See instructions [here](https://www.scala-sbt.org/download.html).  The following commands install SBT in `/opt/sbt`.
+See instructions [here](https://get-coursier.io/docs/cli-installation).  
 ```sh
-apt install scala
-if [ ! -d /opt ] ; then sudo mkdir /opt; fi
-curl -OL https://piccolo.link/sbt-1.3.13.tgz
-sudo tar -C /opt -zxvf sbt-1.3.13.tgz
-echo 'export PATH="$PATH:/opt/sbt/bin"' >> ~/.bashrc
-export PATH="$PATH:/opt/sbt/bin"
+curl -fL "https://github.com/coursier/launchers/raw/master/cs-x86_64-pc-linux.gz" | gzip -d > cs
+chmod +x cs
+./cs setup
 ```
 
 
@@ -43,55 +34,69 @@ export PATH="$PATH:/opt/sbt/bin"
 The following commands checkout vizier and its python dependencies
 
 ```sh
-git clone https://github.com/VizierDB/vizier-scala.git -b v1.2
+git clone https://github.com/VizierDB/vizier-scala.git -b v2.0
 cd vizier-scala
-pip3 install -r src/main/resources/requirements.txt
-sbt checkout
+pip3 install -r vizier/shared/resources/requirements.txt
 ```
-#### Other Useful Hints for Scala Development
-* SBT can be painfully slow.  Just type `sbt` to get into interactive mode... it's a bit faster.
-* If that's not fast enough, try [bloop](https://scalacenter.github.io/bloop/).  It requires a little more setup, but makes compiling a lot smoother.
-* [Scala Metals](https://scalameta.org/metals/) integrates nicely with most popular Code Editors and IDEs.
 
 ## Run Vizier
 Run Vizier with
 ```sh
-sbt run
+mill vizier.run
 ```
 You should now be able to connect to the Vizier UI at http://localhost:5000
 
-## Developing the Vizier-UI
-
-Vizier has a prebuilt/optimized copy of the React app internally.  To make changes without going through repeated build cycles, you'll want to use React's development server.  Start by installing yarn following the instructions here: https://classic.yarnpkg.com/en/docs/install
-
-Next, make sure the UI repository is checked out and download yarn dependencies.
-
-```sh
-cd vizier-scala # adjust path as needed
-sbt checkout
-cd upstream/ui
-yarn install
+##### Compile Vizier
 ```
-(you only need to do this once)
-
-CORS restrictions default to only allowing Javascript connections back to the same host that provided the javascript.  To use React's development server along with Vizier, you'll need to start Vizier without these restrictions enabled.  In one shell (terminal window) run:
-```sh
-cd vizier-scala # adjust path as needed
-sbt run -- --connect-from-any-host
+mill vizier.compile
 ```
-(If you're using `sbt` in interactive mode, you won't need the `--`s.  Just use `run --connect-from-any-host)
+Compiled class files will be in `out/vizier/compile/dest`
 
-Then start the React development server in another shell:
-```sh
-cd vizier-scala/upstream/ui # adjust path as needed
-yarn start
+##### Run Test Cases
+
 ```
-The UI will automatically open in your browser.
+mill vizier.test
+mill vizier.ui.test
+```
 
-###### Deploying the new UI
+The UI test cases require `node` and `jsdom`.  Install [node](https://nodejs.org/en/download/) and then 
+```
+npm install jsdom
+```
 
-To rebuild the UI and deploy it into the Vizier source tree, run the following script:
-```sh
-cd vizier-scala # adjust path as needed
-python3 scripts/build_ui.py
+To run a single test case:
+```
+mill vizier.test.testOnly [classname]
+```
+
+To run a single example:
+```
+mill vizier.test.testOnly [classname] -- ex "[any text in the example label]"
+```
+
+##### Run Vizier
+```
+mill vizier.run [vizier arguments]
+```
+
+Vizier defaults to running on port 5000 on localhost.
+
+##### Hack on the UI
+
+Vizier takes a few seconds to start.  If you're only editing the UI, you can get a faster development cycle by only rebuilding and reloading the resources directory
+
+```
+mill -w vizier.ui.resourceDir
+```
+
+Mill's `-w` flag watches for changes to files in the UI directory.  Any changes will trigger a recompile.  Vizier uses the generated resources directory in-situ, so reloading the UI in your web browser will load the updated version.
+
+##### Publish the Repo
+```
+mill vizier.publishLocal
+```
+
+##### Set up bloop/metals
+```
+mill mill.contrib.Bloop/install
 ```
