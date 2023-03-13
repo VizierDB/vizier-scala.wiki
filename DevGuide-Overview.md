@@ -1,6 +1,6 @@
 ## Overview
 
-#### `src/main/scala/info/vizierdb`
+#### `vizier/backend/src/info/vizierdb`
 
 * `types`: A repository of Enums and typecasts for the entire project
 * `Vizier`: The entry point into Vizier -- Main function, initialization, etc...
@@ -8,7 +8,7 @@
 * `VizierURLs`: URL constructors for the routes in `VizierAPI` (would be nice to
                 automate this eventually).
 
-#### `src/main/scala/info/vizierdb/catalog`
+#### `vizier/backend/src/info/vizierdb/catalog`
 
 Objects for the Vizier ORM.  Classes in this package **must not create DB 
 sessions**; Instead mark methods with implicit session parameters where needed.
@@ -49,7 +49,7 @@ The ``Schema`` class is a master specification of the database state that backs 
 
 The ``binders`` object contains instructions for Scalikejdbc to translate Enums in `info.vizierdb.types`. 
 
-#### `src/main/scala/info/vizierdb/commands`
+#### `vizier/backend/src/info/vizierdb/commands`
 
 Implementation of module command implementations, each of which extend the `Command` trait.  A command has four parts:
 
@@ -113,9 +113,9 @@ Finally, I'll mention the `updateArguments` and `updateJsonArguments` methods.  
 2. As part of its normal operation, the `Command` has non-deterministic behavior.  For example, `command.sample._` need to generate a random sample seed.  It is *safe to store seed values to make subsequent cell executions deterministic*.
 
 
-#### `src/main/scala/info/vizierdb/viztrails`
+#### `vizier/backend/src/info/vizierdb/viztrails`
 
-Most of the execution logic lives here, between two classes: `Provenance` and `Scheduler`.  
+Most of the execution logic lives here, between four classes: `Provenance`, `Scheduler`, `RunningWorkflow` and `RunningCell`.  
 
 `Provenance` is a set of utility methods for dealing with sequences of `Cells` (i.e., subsets of `Workflows`).  Its methods serve three main roles:
 * Given a sequence of `Cell` objects, link their `OutputArtifactRef`s together to compute the state (scope) of a workflow after those cells were executed.
@@ -124,11 +124,16 @@ Most of the execution logic lives here, between two classes: `Provenance` and `S
 
 In general `Provenance` is also responsible for maintaining the Cell state machine documented [here](DevGuide-CellStates).
 
-`Scheduler` handles actually executing cells that need (re-)execution.  Broadly, it looks for `Cell`s in the **STALE** state, executes them, and then invokes `Provenance` to update the remaining `Cell` state machines. There are four main methods here: 
-* `schedule(workflowId)`: Asynchronously executes any `Cell`s in the specified `Workflow` for as long as execution is possible.
+`Scheduler` is the entry point for workflow re-execution.  Its main role is to maintain and manage a list of `RunningWorkflow` objects, and the corresponding WorkerPools.  There are four main methods here: 
+* `schedule(workflowId)`: Starts up a new `RunningWorkflow` for the specified workflow, if one does not already exist.
 * `abort(workflowId)`: If the specified `Workflow` has executing cells, cancel execution.
 * `isWorkflowPending(workflowId)`: Return `true` if the specified `Workflow` is currently using resources on execution.
 * `joinWorkflow(workflowId)`: Block the current thread until there is no further computation happening on the specified `Workflow`.
+
+`RunningWorkflow` handles identification of cells that need (re-)execution.  Broadly, it looks for `Cell`s in the **STALE** state, executes them by creating a `RunningCell`, and then invokes `Provenance` to update the remaining `Cell` state machines.
+
+`RunningCell` handles execution of a cell.  Most of this code is setup and teardown code, needed to e.g., create an `ExecutionContext` for the cell, parse arguments, measure timing, and interact with the delta bus.
+
 
 **Gotcha**: Scheduler operates asynchronously, so it's important that any Workflow construction is completed *and committed* before you call `Scheduler.schedule`.  Essentially, make sure that you call `Scheduler.schedule` *outside* of the `DB.autocommit` block used to create the workflow.  See, for example, `info.vizierdb.api.AppendModule`
 
@@ -138,7 +143,7 @@ Currently, the heavy asynchronous lifting is done by Java's `ForkJoinPool` and `
 
 The last thing in this package is the `MutableProject` class.  This is mainly meant for testing purposes, but kind of acts like a "client" wrapper for `Catalog`.  It's not really complete, but is meant to abstract away some of the immutability of the append-only catalog model.
 
-#### `src/main/scala/info/vizierdb/api`
+#### `vizier/backend/src/info/vizierdb/api`
 
 This package includes all of the handlers referenced in `VizierAPI`.  These adopt the API handler model used by `mimir-api`.  Handlers are expected to implement a `handle` method that produces a `Result`.  Several flavors of `Result` exist, each producing different forms of output (e.g, errors, Json data, etc...)
 
@@ -147,3 +152,7 @@ This package includes all of the handlers referenced in `VizierAPI`.  These adop
 It's crufty, but it works for now, is compact, and standard enough to be easily readable.  One thing that I would like to fix at some point is to make the response constructors lazy.  That leads me to: 
 
 **Gotcha**: At present, `Request`s handed by `process` are constructed *before* we decide which HTTP verb handles the request.  This can lead to some odd exceptions, for example if one of the calls to `.toLong` fail.
+
+#### `vizier/backend/src/info/vizierdb/delta`
+
+This package contains logic for asynchronous ('push') notifications of updates to workflows, mainly for use by the Websocket.  State changes are a bit scattered around the **Catalog** and **Scheduler**, so DeltaBus creates a central clearinghouse for them.  State is published to DeltaBus, and clients (e.g., the websocket) can subscribe.
