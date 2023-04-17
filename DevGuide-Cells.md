@@ -25,7 +25,7 @@ A command is defined by an `object` that mixes in the [info.vizierdb.commands.Co
 * `parameters`: A sequence of [info.vizierdb.commands.Parameter](https://github.com/VizierDB/vizier-scala/blob/v2.0/vizier/backend/src/info/vizierdb/commands/Parameter.scala)s that describes the arguments to the command.  The parameter list is used to generate a default interface for the cell in the UI, and to serialize/deserialize the actual arguments.
 * `format`: Generate a short string representation of the command that will be displayed in the notebook.
 * `title`: Generate a shorter string representation of the command that will be displayed in the table of contents.
-* `process`: This is the 'main' method.  This method is invoked when the cell is run.  See below.
+* `process`: This is the 'main' method.  This method is invoked when the cell is run. 
 * `predictProvenance`: Currently unused.  Return None.
 
 ### Parameters
@@ -155,6 +155,3 @@ The `context.displayHTML` method allows cells to display messages with arbitrary
 When it is necessary to refer to DOM nodes in the javascript, **do not use hard-coded node `id`s**.  If the same workflow module appears twice in a notebook, the same node `id` will appear twice.  Even if your javascript replaces the node `id`, there may be race conditions when the notebook is re-opened.  Instead assign nodes an `id` based on the return value of `context.executionIdentifier`.  DOM node `id`s prefixed with this value are guaranteed to be reserved for use by the `context`'s module.
 
 The `javascriptDependencies` and `cssDependencies` parameters allow mutable dependencies to be dynamically loaded --- for example, javascript and css tied to a specific version of Bokeh.  These should be provided as references to a CDN or similar (if Vizier has the reference locally, it will be used).  Dependencies will only be loaded *once*; the first time they appear in a notebook.  The provided `javascript` will not be executed until any javascript dependencies have loaded.
-
-
-* If it is necessary 
