@@ -46,6 +46,8 @@ mill vizier.run
 ```
 You should now be able to connect to the Vizier UI at http://localhost:5000
 
+**Attention Windows Users**: If you get an error about DBus connectivity, make sure you run with the `-n` flag.
+
 ##### Compile Vizier
 ```
 mill vizier.compile
