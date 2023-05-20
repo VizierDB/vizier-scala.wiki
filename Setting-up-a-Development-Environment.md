@@ -26,7 +26,9 @@ See instructions [here](https://get-coursier.io/docs/cli-installation).
 curl -fL "https://github.com/coursier/launchers/raw/master/cs-x86_64-pc-linux.gz" | gzip -d > cs
 chmod +x cs
 ./cs setup
+coursier install mill
 ```
+
 
 
 #### Clone Vizier
