@@ -134,7 +134,8 @@ For full documentation, see the ScalaDoc for the class.
 * `context.message(message)`: Display the provided message formatted in a fixed-width font.
 * `context.error(message)`: Display the provided message and flag the cell execution as having triggered an error (the cell will be highlighted, and subsequent cells that depend on this one will not be executed).
 * `context.displayHTML(html[, javascript[, javascriptDependencies]][, cssDependencies])`: Display the provided `html`, rendered as HTML.  See below for a discussion of the remaining parameters.
-* `context.chart(chart, identifier)`: Output a VegaLite chart with the specified `identifier` (TODO: this parameter should be called `name` for consistency) as both a message and an artifact.  The optional `withMessage` or `withArtifact` parameters can be set to false to hide the chart from either.
+* `context.vega(chart, identifier)`: Output a Vega chart with the specified `identifier` (TODO: this parameter should be called `name` for consistency) as both a message and an artifact.  The optional `withMessage` or `withArtifact` parameters can be set to false to hide the chart from either.
+* `context.vegalite(chart, identifier)`: (Deprecated) Output a VegaLite chart with the specified `identifier` (TODO: this parameter should be called `name` for consistency) as both a message and an artifact.  The optional `withMessage` or `withArtifact` parameters can be set to false to hide the chart from either.
 * `context.displayDataset(name)`: Display the dataset with the provided artifact `name`.
 
 
