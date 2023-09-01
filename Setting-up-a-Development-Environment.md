@@ -28,7 +28,7 @@ chmod +x cs
 ./cs setup
 coursier install mill
 ```
-
+If the last command fails because it can't find coursier, you may need to restart your terminal to reload your PATH.
 
 
 #### Clone Vizier
