@@ -21,7 +21,7 @@ PyEnv maintains a [common build problems](https://github.com/pyenv/pyenv/wiki/Co
 
 ### Install Java 11 (or 1.8 if necessary)
 
-**MacOS Users:**
+**MacOS/Windows Users:**
 
 * Get the Java SE Development Kit (JDK) [here](https://www.oracle.com/java/technologies/javase/jdk11-archive-downloads.html)
 * Get Java 8 SE Development Kit (JDK) [here](https://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html)
