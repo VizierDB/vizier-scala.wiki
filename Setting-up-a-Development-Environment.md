@@ -21,15 +21,7 @@ PyEnv maintains a [common build problems](https://github.com/pyenv/pyenv/wiki/Co
 
 #### Install Scala via Coursier
 
-See instructions [here](https://get-coursier.io/docs/cli-installation).  
-```sh
-curl -fL "https://github.com/coursier/launchers/raw/master/cs-x86_64-pc-linux.gz" | gzip -d > cs
-chmod +x cs
-./cs setup
-coursier install mill
-```
-If the last command fails because it can't find coursier, you may need to restart your terminal to reload your PATH.
-
+Follow the instructions [here](https://get-coursier.io/docs/cli-installation).  
 
 #### Clone Vizier
 
