@@ -23,8 +23,8 @@ PyEnv maintains a [common build problems](https://github.com/pyenv/pyenv/wiki/Co
 
 **MacOS/Windows Users:**
 
-* Get the Java SE Development Kit (JDK) [here](https://www.oracle.com/java/technologies/javase/jdk11-archive-downloads.html)
-* Get Java 8 SE Development Kit (JDK) [here](https://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html)
+* Get the Java 11 SE Development Kit (JDK) [here](https://www.oracle.com/java/technologies/javase/jdk11-archive-downloads.html)
+* Get the Java 8 SE Development Kit (JDK) [here](https://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html)
 
 **Debian/Ubuntu Users:**
 ```
