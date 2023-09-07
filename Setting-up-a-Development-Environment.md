@@ -52,7 +52,9 @@ mill vizier.run
 ```
 You should now be able to connect to the Vizier UI at http://localhost:5000
 
-**Attention Windows Users**: If you get an error about DBus connectivity, make sure you run with the `-n` flag.
+**Attention Windows Users**: If you get an error about DBus connectivity, make sure you run with the `-n` flag.  You may also need to install a web browser in the WSL2 VM (e.g., `sudo apt install firefox`)
+
+**Attention Chrome Users**: If chrome complains that you don't have permission to connect to http://localhost:5000, try running vizier on a different port (e.g., adding the `-p 5050` flag will run Vizier on port 5050)
 
 ##### Compile Vizier
 ```
