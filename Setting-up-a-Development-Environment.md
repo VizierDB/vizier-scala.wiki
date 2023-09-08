@@ -7,6 +7,8 @@ These instructions were tested on Debian Bullseye and Ubuntu 21.04 LTS, and shou
 #### Install pyenv and python3
 
 See instructions [here](https://github.com/pyenv/pyenv), plus installing libraries for bz2, sqlite3, and readline.
+
+**On Linux (or Windows with WSL2):**
 ```sh
 sudo apt install libbz2-dev libsqlite3-dev libreadline-dev
 git clone https://github.com/pyenv/pyenv.git ~/.pyenv
@@ -15,6 +17,16 @@ echo 'export PATH="$PYENV_ROOT/bin:$PATH"' >> ~/.bashrc
 echo -e 'if command -v pyenv 1>/dev/null 2>&1; then\n  eval "$(pyenv init -)"\nfi' >> ~/.bashrc
 source ~/.bashrc
 pyenv install 3.9.5
+```
+
+**On MacOS with Homebrew** 
+```sh
+brew install pyenv
+```
+
+**On MacOS**
+```
+curl https://pyenv.run | bash
 ```
 
 PyEnv maintains a [common build problems](https://github.com/pyenv/pyenv/wiki/Common-build-problems) page with guidance on how to resolve issues during this step.
@@ -52,7 +64,7 @@ mill vizier.run
 ```
 You should now be able to connect to the Vizier UI at http://localhost:5000
 
-**Attention Windows Users**: If you get an error about DBus connectivity, make sure you run with the `-n` flag.  You may also need to install a web browser in the WSL2 VM (e.g., `sudo apt install firefox`)
+**Attention Windows/WSL2 Users**: If you get an error about DBus connectivity, make sure you run with the `-n` flag.  You may also need to install a web browser in the WSL2 VM (e.g., `sudo apt install firefox`)
 
 **Attention Chrome Users**: If chrome complains that you don't have permission to connect to http://localhost:5000, try running vizier on a different port (e.g., adding the `-p 5050` flag will run Vizier on port 5050)
 
