@@ -8,7 +8,7 @@ These instructions were tested on Debian Bullseye and Ubuntu 21.04 LTS, and shou
 
 ### Install pyenv and python3
 
-See instructions [here](https://github.com/pyenv/pyenv).  Note that pyenv has dependencies on several component libraries (e.g., bz2, sqlite3, and readline) which you may need to also install.
+See instructions [here](https://github.com/pyenv/pyenv#getting-pyenv).  Note that pyenv has dependencies on several component libraries (e.g., bz2, sqlite3, and readline) which you may need to also install.
 
 ```sh
 pyenv install 3.9.5
