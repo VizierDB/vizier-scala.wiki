@@ -4,32 +4,19 @@
 
 These instructions were tested on Debian Bullseye and Ubuntu 21.04 LTS, and should be viable for any ubuntu/debian based distribution of Linux.
 
-#### Install pyenv and python3
+----
 
-See instructions [here](https://github.com/pyenv/pyenv), plus installing libraries for bz2, sqlite3, and readline.
+### Install pyenv and python3
 
-**On Linux (or Windows with WSL2):**
+See instructions [here](https://github.com/pyenv/pyenv).  Note that pyenv has dependencies on several component libraries (e.g., bz2, sqlite3, and readline) which you may need to also install.
+
 ```sh
-sudo apt install libbz2-dev libsqlite3-dev libreadline-dev
-git clone https://github.com/pyenv/pyenv.git ~/.pyenv
-echo 'export PYENV_ROOT="$HOME/.pyenv"' >> ~/.bashrc
-echo 'export PATH="$PYENV_ROOT/bin:$PATH"' >> ~/.bashrc
-echo -e 'if command -v pyenv 1>/dev/null 2>&1; then\n  eval "$(pyenv init -)"\nfi' >> ~/.bashrc
-source ~/.bashrc
 pyenv install 3.9.5
 ```
 
-**On MacOS with Homebrew** 
-```sh
-brew install pyenv
-```
-
-**On MacOS**
-```
-curl https://pyenv.run | bash
-```
-
 PyEnv maintains a [common build problems](https://github.com/pyenv/pyenv/wiki/Common-build-problems) page with guidance on how to resolve issues during this step.
+
+----
 
 ### Install Java 11 (or 1.8 if necessary)
 
@@ -43,9 +30,13 @@ PyEnv maintains a [common build problems](https://github.com/pyenv/pyenv/wiki/Co
 sudo apt install openjdk-11-jdk
 ```
 
-#### Install Scala via Coursier
+----
+
+### Install Scala via Coursier
 
 Follow the instructions [here](https://get-coursier.io/docs/cli-installation).  
+
+----
 
 #### Clone Vizier
 
@@ -56,6 +47,8 @@ git clone https://github.com/VizierDB/vizier-scala.git -b v2.0
 cd vizier-scala
 pip3 install -r vizier/shared/resources/requirements.txt
 ```
+
+----
 
 ## Run Vizier
 Run Vizier with
