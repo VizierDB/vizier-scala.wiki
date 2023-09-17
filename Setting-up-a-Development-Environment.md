@@ -40,14 +40,14 @@ Follow the instructions [here](https://get-coursier.io/docs/cli-installation).
 
 ----
 
-#### Clone Vizier
+### Clone Vizier
 
 The following commands checkout vizier and its python dependencies
 
 ```sh
 git clone https://github.com/VizierDB/vizier-scala.git -b v2.0
 cd vizier-scala
-pip3 install -r vizier/shared/resources/requirements.txt
+pip3 install -r vizier/resources/requirements.txt
 ```
 
 ----
