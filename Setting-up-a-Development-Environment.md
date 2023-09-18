@@ -34,9 +34,10 @@ sudo apt install openjdk-11-jdk
 
 ----
 
-### Install Scala via Coursier
+### Install Scala and Mill via Coursier
 
-Follow the instructions [here](https://get-coursier.io/docs/cli-installation).  
+1. Follow the instructions [here](https://get-coursier.io/docs/cli-installation).  
+2. Install Mill: `coursier install mill:0.11.1` (mill 0.11.2 is [broken](https://github.com/com-lihaoyi/mill/issues/2725) due to an [upstream](https://github.com/coursier/coursier/issues/2377) issue)
 
 ----
 
