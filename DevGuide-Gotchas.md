@@ -94,3 +94,63 @@ The following guidelines apply with respect to session creation:
 * **info.vizierdb.viztrails.MutableProject**: Assumes that you *DO NOT* have a session.
 * **info.vizierdb.viztrails.Provenance**: Assumes that you *DO* have a session.
 * **info.vizierdb.viztrails.Scheduler**: Assumes that you *DO* have a session.
+
+
+## Continuation-style Programming in Database Code.
+
+In addition to Apache Spark, Vizier uses a local SQLite database to store metadata (e.g., project structure, cells, historical traces, etc...).  As noted above, due to limitations in SQLite's JDBC driver, Vizier can only maintain one 'connection' to SQLite at a time.  This is known to be a significant bottleneck.
+
+The problem is exacerbated by the fact that connections are implemented transactionally.  For example, consider the following pseudocode.
+
+```
+API Endpoint: 
+  1. Open database connection
+  2. Call Artifact.get(pid, aid).dataframe
+    3. Vizier retrieves the artifact
+    4. Artifact retrieves dataframe metadata
+    5. Artifact code assembles dataframe [EXPENSIVE]
+  6. Compute a thing with the dataframe [EXPENSIVE]
+  7. Close the database connection
+```
+
+Although steps 4 and 5 do not depend on SQLite, both are run **while the database connection is open** and thus block everything else that could be running.  There's one simple optimization that fixes part of the problem:
+
+```
+API Endpoint: 
+  1. Open database connection
+  2. Call Artifact.get(pid, aid).dataframe
+    3. Vizier retrieves the artifact
+    4. Artifact retrieves dataframe metadata
+    5. Artifact code assembles dataframe [EXPENSIVE]
+  6. Close the database connection
+  7. Compute a thing with the dataframe [EXPENSIVE]
+```
+
+Move step 6 to the end, and we avoid one expensive computation.  However, since steps 4 and 5 are nested inside the same function, we *cannot* call them after closing the database.  Instead, what happens is:
+
+```
+API Endpoint: 
+  1. Open database connection
+  2. Call Artifact.get(pid, aid).dataframe
+    3. Vizier retrieves the artifact
+    4. Artifact retrieves dataframe metadata
+    5. Package the metadata up into a dataframe constructor
+  6. Close the database connection
+  7. Invoke the dataframe constructor
+    8. Artifact code assembles dataframe [EXPENSIVE]
+  9. Compute a thing with the dataframe [EXPENSIVE]
+```
+
+In short, we wrap up all of the state needed to build the dataframe and return that (this is commonly called a 'continuation').  The caller can then call the code after the connection is closed.
+
+Scala provides a very convenient way to 'wrap up' all of the state needed to construct the dataframe.
+
+```
+var foo = { () => do some stuff to build the dataframe }
+```
+
+`foo` is now a 'lambda function', with all of the state needed to build the dataframe packaged up along with it.  When we run the `foo` function, we actually do the work of building the dataframe.  i.e., the actual dataframe is constructed by calling
+
+```
+foo()
+```
