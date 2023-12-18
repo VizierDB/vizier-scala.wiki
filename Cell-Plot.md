@@ -1,6 +1,6 @@
-# Plot
+# Plot Cells
 
-![](https://vizierdb.info/assets/screenshots/PlotCell.png)
+![](https://vizierdb.info/old/assets/screenshots/PlotCell.png)
 
 The plot cell allows you to create simple plots based on any existing dataset.
 
