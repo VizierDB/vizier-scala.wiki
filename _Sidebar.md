@@ -1,5 +1,5 @@
 <center>
-<a href="../wiki"><img src="https://vizierdb.info/assets/graphics/vizier.svg" height=150 width=150 /></a>
+<a href="../wiki"><img src="https://vizierdb.info/graphics/vizier.svg" height=150 width=150 /></a>
 </center>
 
 ### Chat
