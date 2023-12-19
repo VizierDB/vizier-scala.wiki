@@ -8,38 +8,56 @@ $> vizier
 ```
 Vizier usually takes a few seconds to start up.  Also, the first time you launch Vizier, it will take a minute or two to download supplemental files that it needs to run.  This will only happen the very first time you run it (and possibly after upgrades).  Eventually you should see something like the following printed out:
 ```
-Vizier is up and running:
-    - Access the Vizier ui in your browser at:
-
-    http://localhost:5000/vizier-db/api/v1/web-ui/vizier-db
+Starting server...
+... server running at < http://localhost:5050/ >
+Opening your browser... (disable with '-n')
 ```
+
+If Vizier doesn't automatically open your web browser, open your favorite web browser and navigate to `http://localhost:5050/`.
+
+**Note: ** If you are on Windows and using WSL2, you may need a workaround.  See [the windows install instructions](https://github.com/VizierDB/vizier-scala/wiki/Desktop-Install#windows-10).
+
 Open the URL you see in your favorite web browser (Vizier gets tested on Chrome and Firefox, if you have problems with any other browser, [report it](https://github.com/VizierDB/web-ui/issues) so we can fix it).  If everything worked, you should see the following.
 
-![](https://vizierdb.info/assets/screenshots/FreshProjectList.png)
+![](https://vizierdb.info/graphics/screenshots/FreshProjectList.png)
 
 **Click the (+)** to create a new project and **name it "Deer Ticks"**.  You should see a screen like the one below.
 
-![](https://vizierdb.info/assets/screenshots/BlankProject.png)
+![](https://vizierdb.info/graphics/screenshots/annotated-overview.png)
 
 Let's get acquainted with the Vizier interface.  In the *top bar* are several menus:
-* **Projects** will let you rename the current project, switch to a different project, or export a project out of your copy of Vizier so someone else can import it into theirs.
-* **Branches** lets you control Vizier's versioning system, going back to older versions of the notebook or creating parallel branches.  If you've used GIT, you should feel right at home.  If not, don't worry, we'll get back to this menu later in the tutorial.
-* **Notebook** gets you back to the notebook view from anywhere.
-* **Settings** lets you customize the notebook view.
+* The **Home Button** will take you back to the Vizier main menu.
+* The **Project Menu** shows you the name of the current project, and lets you rename or export the project so that someone else can import it..
+* The **Branch/History Menu** lets you control Vizier's versioning system, going back to older versions of the notebook or creating parallel branches.  If you've used GIT, you should feel right at home.  If not, don't worry, we'll get back to this menu later in the tutorial.
+* The **Settings Menu** lets you customize Vizier and manage integrations (e.g., with mapping services, Python, and other systems).
+* The **Run Menu** shows you the current notebook status (the square indicates that it's currently stopped), and lets you pause execution or freeze/thaw the cells of the notebook (more on this later).
+* The **Help Menu** takes you to this Vizier wiki.
 
-There are also two menus that will appear later in the tutorial.  In the upper right you should see a message telling you that you're working on the Default branch.  The clock icon and link icon are shortcuts to branching functions in Vizier.  We'll get back to those in a bit.
+On the right of the screen are three summary views, two of which are currently empty:
+* The Table of Contents shows a list of all 'modules' (or 'cells') in the project.  
+* The Artifacts List shows a list of the state of your notebook, including all variables, datasets, and other artifacts.
+* The Documentation Area provides links to documentation.
 
-### Cells
+The central area is the workspace.  This is where your workflow lives.  In between each module, you'll see a separator (like the one at the top) that you can use to add new modules.  A special shortcut (pencil and paper) will let you quickly add a markdown documentation cell.
 
-Notebooks are made of cells, each representing one step in a larger analytics workflow.  If you've used other notebooks like Jupyter, these should be familiar.  One major difference in Vizier is that there are many different types of cells or "modules", for you to choose from. Once you have finished this tutorial we recommend you to read the [Vizier overview](Vizier-Overview) which goes a bit more into detail about the GUI elements that allow you to manipulate cells.
+### Modules
+
+Notebooks are made of modules, each representing one step in a larger workflow.  If you've used other notebooks like Jupyter, these should be familiar.  One major difference in Vizier is that there are many different types of cells or "modules", for you to choose from. Once you have finished this tutorial we recommend you to read the [Vizier overview](Vizier-Overview) which goes a bit more into detail about the GUI elements that allow you to manipulate cells.  To see what we mean, **click the (+) symbol**:
+
+![](https://vizierdb.info/graphics/screenshots/CommandList.png)
 
 ### Loading a Dataset
 
-Go ahead and **click the (+) symbol** to create a new cell and **pick Load Dataset module**.  You should see a screen like this.
+Go ahead and **click Import: Dataset**.  You should see a screen like this.
 
-![](https://vizierdb.info/assets/screenshots/LoadDataset.png)
+![](https://vizierdb.info/graphics/screenshots/LoadDataset.png)
 
-While there's nothing stopping you from using Python or Scala to get data into Vizier, Load Dataset cells make things easier.  Let's start with the interface.  At the top, you give the dataset a name that you'll use to refer to it later in notebook.  You can drag a file onto the cell to upload it, or provide a URL to load data from.  For more details, consult the [`LOAD DATASET` cell documentation](Cell-LoadDataset).
+Just like Jupyter, you can use regular old Python or Scala to get data into Vizier, but Load Dataset cells make things easier.  Let's start with the interface.  
+* At the top, you can provide a URL or file path explicitly.  File paths are local to the directory from which you're running `vizier`.
+* Just below the URL bar is a file browser.  *Local Files* lets you explore files in the current directory visually, and *Published* lets you explore datasets published from other workflows.
+* Below that are the import settings, including the name of the dataset, and any format-specific settings.
+* Spark Load options will accept any [spark load option](https://spark.apache.org/docs/3.3.1/sql-data-sources.html) as a key-value pair.
+* Finally, the schema lets you manually specify the schema of the file to be loaded (or leave it blank to guess).
 
 For now, we're going to load a dataset from the NYS Open Data Portal.  For this example, we'll be using the 2019 [Deer Tick Surveilance Dataset](https://health.data.ny.gov/Health/Deer-Tick-Surveillance-Nymphs-May-to-Sept-excludin/kibp-u2ip/data). The NYS open data portal provides a convenient CSV download link:
 
@@ -47,9 +65,9 @@ For now, we're going to load a dataset from the NYS Open Data Portal.  For this 
 https://health.data.ny.gov/api/views/kibp-u2ip/rows.csv?accessType=DOWNLOAD
 ```
 
-Copy this link, **paste it into the URL field**, and **click the "save" button to the right of the field**.  Then **Name the dataset "ticks"** and **click the green submit button** at the bottom of the cell.  You can leave all of the other options as-is.  Vizier will think a little and the interface will change.
+Copy this link, **paste it into the URL field**, **Select the csv format**, and **name the dataset 'ticks'**.  Finally **click the green save button** at the bottom-right of the cell.  You can leave all of the other options as-is.  Vizier will take a moment to download the file, and you should see it show up below the load dataset cell.
 
-![](https://vizierdb.info/assets/screenshots/GettingStarted/LoadDatasetLoaded.png)
+![](https://vizierdb.info/graphics/screenshots/LoadDatasetLoaded.png)
 
 Three things just happened:
 1. Vizier downloaded the file directly from the URL.
@@ -60,7 +78,7 @@ The point-and-click Load Dataset interface collapses and is replaced by the cell
 
 Let's have a look at the data itself.  **Click on the little "console-output" computer icon next to the cell output** to bring up the result tab menu.
 
-![](https://vizierdb.info/assets/screenshots/GettingStarted/ResultTabsPopUpMenu.png)
+![](https://vizierdb.info/graphics/screenshots/GettingStarted/ResultTabsPopUpMenu.png)
 
 ### Spreadsheet View
 
