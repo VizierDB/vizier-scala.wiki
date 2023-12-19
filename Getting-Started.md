@@ -74,21 +74,39 @@ Three things just happened:
 2. Vizier analyzed the CSV file and figured out the column names (from the header row) and the column types (integer, real, string) from the data.
 3. Vizier made the file available as a dataset named `ticks`
 
-The point-and-click Load Dataset interface collapses and is replaced by the cell results, in this case the schema of the table that was just loaded.  You can always get back to the point and click interface by clicking on the cell.  You can click the red "Dismiss" button to hide the interface again.
+The point-and-click Load Dataset interface collapsed and was replaced by the results of running the cell: In this case, the table that was just loaded.  You can always get back to the point and click interface by clicking on the cell. You'll also see a small status summary, which should now say "Completed", and then give the date/time, and time spent running the cell. 
 
-Let's have a look at the data itself.  **Click on the little "console-output" computer icon next to the cell output** to bring up the result tab menu.
+Note the three buttons to the left of the cell:
 
-![](https://vizierdb.info/graphics/screenshots/GettingStarted/ResultTabsPopUpMenu.png)
+* **Edit**: While most cells let you click on the results area to edit the cell, you can always click this to edit the cell.
+* **Freeze**: This opens up the freeze menu, which will let you 'freeze' this cell, or this cell and every cell below it.  More on frozen cells later.
+* **Trash**: Click this and then the checkmark to delete the cell.
+
+Also note the two buttons over the dataset view:
+
+* **Download**: Click this to save a copy of the dataset as a csv file.
+* **Spreadsheet**: Click this to add a spreadsheet cell after this cell in the workflow.
+
+Finally, note two changes to the sidebar on the right:
+1. A new workflow step appears in the table of contents: *Load ticks*
+2. A new dataset artifact named `ticks` appears in the artifact list.  The buttons next to it show:
+   * Warnings: Click this to view any warnings associated with this datset
+   * Spreadsheet: Click this to add a spreadsheet cell after this cell in the workflow.
+   * Download: Click this to save a copy of the dataset as a csv file.
+   * View: Click this to jump to the cell that created the dataset.
+
+Different artifact types allow different operations, but this should give you a sense of what is possible.
 
 ### Spreadsheet View
 
-In addition to the raw console output, this menu allows you to bring up a view of any dataset in Vizier.  For example, we can **open up the `ticks` dataset** that we just loaded.
+Vizier lets you edit data inline.  To see how this works, **Click the spreadsheet button.** (It doesn't matter if you use the one above the dataset, or the one in the artifact list).  You'll see a new cell added to the list.  Initially, this cell looks just like the dataset above, with no differences.
 
-![](https://vizierdb.info/assets/screenshots/GettingStarted/DatasetTab.png)
+![](https://vizierdb.info/graphics/screenshots/SpreadsheetInitial.png)
 
-As we add cells, the dataset view is a great way see what a dataset looks like before and after a cell runs.  For a more interactive view, **click on the 'ticks' dataset entry in the top bar of the notebook**.
+However, a spreadsheet cell is editable.  Click in any cell.
 
-![](https://vizierdb.info/assets/screenshots/Spreadsheet.png)
+
+WORK IN PROGRESS FROM THIS POINT.
 
 This is Vizier's spreadsheet view.  In addition to viewing the data here, you can also edit it.  We're going to be working with the B_BURGDORFERI column, and you might note that this column is missing some values.  That's because these values are given as a percentage of the `TOTAL_TESTED` column, and on those rows there's a 0 in `TOTAL_TESTED`.  That makes sense for the dataset, but we want to treat those values as being 0s.  Go ahead and **replace all of the missing B_BURGDORFERI values with 0s**.
 
