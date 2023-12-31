@@ -1,5 +1,5 @@
 ## The Vizier Spreadsheet 
-![](https://vizierdb.info/assets/features/2.1.Spreadsheets.png)
+![](https://vizierdb.info/graphics/screenshots/SpreadsheetEdit.png)
 
 You can add a spreadsheet cell by selecting the spreadsheet button ![image](https://github.com/VizierDB/vizier-scala/assets/3641553/925ec118-fec8-425a-b807-55e1848c27ff):
 - Next to the title of any dataset displayed after a cell (adds a spreadsheet immediately after the cell)
