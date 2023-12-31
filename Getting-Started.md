@@ -170,67 +170,9 @@ ORDER BY year
 ```
 **Hit the green save button**.  Now go back to the Python cell.  The plot should be in order now!  This is one of Vizier's most powerful features.  Vizier keeps track of which artifacts (variables) each cell uses.  If a change you make updates an artifact earlier in the notebook, Vizier re-runs the cell.  That way, your notebook is always in-order.  
 
+![](https://vizierdb.info/graphics/screenshots/PythonBurdorferiInOrder.png)
+
 If there's ever a reason you don't want a cell to run, you can use the *freeze cell* feature to the left of any cell or in the Run menu to temporarily "freeze" the cell.  The cell will still appear in the notebook, but Vizier will ignore it as if you had deleted it.
-
-### More Python
-
-Alright, let's plot lines for all counties.  We'll start by getting a list of counties.  **Click the + button to create a new _Python Script_ cell.** and then **add the following code**:
-```python
-ds = vizierdb['ticks']
-
-counties = set()
-for row in ds.rows:
-    counties.add(row.get_value('County'))
-
-for county in counties:
-    print(county)
-```
-*Click the green save button* and a list of counties will pop up!  Let's draw a line for each county.
-
-
-
-**CONTENT BELOW UPDATE IN PROGRESS**
-
-
-
-
-Now **modify this cell, replacing it with the following**
-```
-ds = vizierdb.get_dataset('ticks')
-
-counties = set()
-for row in ds.rows:
-    counties.add(row.get_value('County'))
-counties = set(list(counties)[:1])
-
-from bokeh.io import show
-from bokeh.plotting import figure
-from bokeh.models import CDSView, GroupFilter, BooleanFilter
-from bokeh.palettes import Category20
-
-source = ds.to_bokeh()
-plot = figure(title = "B Bergdorferi By County")
-
-for county, idx in zip(counties, range(0, len(counties))):
-    view = CDSView(
-      source = source,
-      filters = [ GroupFilter(column_name = 'County', group = county, name = "Group By "+county) ]
-    )
-    print(view)
-    plot.line(
-      x = 'Year',
-      y = 'B_burgdorferi_',
-      source = source,
-      view = view,
-      legend_label = county,
-      color = Category20[20][idx % 20]
-    )
-show(plot)
-
-```
-Again, **click the green Submit button** or **hit ctrl-return** and the plot will appear.  This version of the script iterates over each county and plots the corresponding set of rows from the data using Bokeh's [GroupFilter](https://bokeh.pydata.org/en/latest/docs/user_guide/data.html#filtering-data).
-
-To find out more about plotting in python cells you can consult [The Bokeh Documentation](https://docs.bokeh.org/en/latest/docs/user_guide.html).  To find out more about using Python cells, consult the [Python Cell Documentation](Cell-Python).
 
 ### Conclusion
 
