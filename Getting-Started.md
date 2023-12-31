@@ -122,7 +122,7 @@ SELECT * FROM ticks WHERE COUNTY = 'Albany'
 
 **name the output dataset `albany`** and **hit the green submit button**.
 
-![](https://vizierdb.info/assets/screenshots/SQLCell.png)
+![](https://vizierdb.info/graphics/screenshots/SQLCell.png)
 
 Vizier will think for a bit and you'll have a new dataset called `albany`.  You can take a look at that through the result tab.  You can find out more in the [SQL Cell Documentation](Cell-SQL).
 
