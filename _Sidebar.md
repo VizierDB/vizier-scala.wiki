@@ -17,7 +17,7 @@
 ### Basic Concepts
 * [Vizier Overview](Vizier-Overview)
 * [Terms, Concepts](Vizier-Concepts)
-* [The Vizier Spreadsheet](Vizier-Spreadsheet)
+* [Vizier Spreadsheets](Vizier-Spreadsheet)
 
 ### Cell Documentation
 * [Load Dataset](Cell-LoadDataset)
