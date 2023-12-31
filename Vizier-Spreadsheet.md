@@ -7,6 +7,6 @@ You can add a spreadsheet cell by selecting the spreadsheet button ![image](http
 
 Vizier Spreadsheet cells allow you to make edits to data frames directly as spreadsheets.  Once you're done editing, click the Green **Save** button at the lower-right to save your edits, or the Red **Back** button at the lower-left to revert your edits.
 
-#### Formula SUpport
+#### Formula Support
 Limited support for formulas is available.  A cell update that starts with the '`=`' character will be interpreted as a formula (after dropping the '`=`' character).  Formulas can refer to other columns *in the same row* by column name, or use [SparkSQL Functions](https://spark.apache.org/docs/2.3.0/api/sql/index.html).  Otherwise, formatting is similar to [SparkSQL](https://spark.apache.org/docs/latest/sql-ref.html).
 
