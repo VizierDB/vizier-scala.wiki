@@ -1,22 +1,12 @@
 ## The Vizier Spreadsheet 
 ![](https://vizierdb.info/assets/features/2.1.Spreadsheets.png)
 
-The Vizier Spreadsheet allows you to interact with data frames directly.  To enter spreadsheet mode, select a dataset from the top menu, or use the "download" pop-up to edit a specific version of the spreadsheet.  Once in spreadsheet mode, you can directly manipulate the spreadsheet.
+You can add a spreadsheet cell by selecting the spreadsheet button ![image](https://github.com/VizierDB/vizier-scala/assets/3641553/925ec118-fec8-425a-b807-55e1848c27ff):
+- Next to the title of any dataset displayed after a cell (adds a spreadsheet immediately after the cell)
+- Next to the title of any dataset in the artifact list (adds a spreadsheet at the end of the workflow)
 
-![](https://vizierdb.info/assets/screenshots/Header-Bar-Dataset.png)
-![](https://vizierdb.info/assets/screenshots/Download-Edit-As-Spreadsheet.png)
+Vizier Spreadsheet cells allow you to make edits to data frames directly as spreadsheets.  Once you're done editing, click the Green **Save** button at the lower-right to save your edits, or the Red **Back** button at the lower-left to revert your edits.
 
+#### Formula SUpport
+Limited support for formulas is available.  A cell update that starts with the '`=`' character will be interpreted as a formula (after dropping the '`=`' character).  Formulas can refer to other columns *in the same row* by column name, or use [SparkSQL Functions](https://spark.apache.org/docs/2.3.0/api/sql/index.html).  Otherwise, formatting is similar to [SparkSQL](https://spark.apache.org/docs/latest/sql-ref.html).
 
-
-Things that you can do in spreadsheet mode:
-- Edit cell contents.  Click on any cell to edit it.
-    - **Formula Support**: Limited support for formulas is available.  A cell update that starts with the '`=`' character will be interpreted as a formula (after dropping the '`=`' character).  Formulas can refer to other columns *in the same row* by column name, or use [SparkSQL Functions](https://spark.apache.org/docs/2.3.0/api/sql/index.html).  Otherwise, formatting is similar to [SparkSQL](https://spark.apache.org/docs/latest/sql-ref.html).
-    - Support for referencing other rows is in progress
-- Annotate a cell with a caveat.  Click on a cell and then click the chat icon at the upper left.
-- Rename columns: Click on the column name.
-- Rearrange columns, Insert columns, Delete Columns, Sort: Click on the arrow in the column header.
-- Rearrange rows, Insert rows, Delete Rows: Click on the arrow in the row header
-
-#### Vizual
-
-Every edit in the spreadsheet will be added to the notebook as a Vizual cell.  To undo or modify a previous action, you can always go back to the notebook and delete the corresponding cell.  
