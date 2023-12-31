@@ -7,55 +7,15 @@ Vizier lets you open any dataset as a spreadsheet and edit it right then and the
 
 ## Anatomy of a Cell
 
-![](https://vizierdb.info/assets/screenshots/Overview-Cell.png)
+![](https://vizierdb.info/graphics/screenshots/overview-cell.png)
 
-1. The command area of the cell.  This is where you write your script and/or enter options into the templated commands.
-2. The console area of the cell.  This is where messages produced by the cell will appear.
-3. The cell menu.  Use this menu to manage the cell and/or insert new cells.
-4. The display menu.  From here, you can select what will be displayed below the cell: 
-    * Console output: Console messages produced by the cell
-    * Timing: Runtime statistics about the cell
-    * Datasets: All dataset artifacts *as they existed immediately after this cell was run*.
-    * Charts: All chart artifacts *as they existed immediately after this cell was run*.
-5. The dataset menu.  Use this menu to download the dataset, or edit it.
-6. Console Links/Embed code. Use this button to link to the console output or get embed code that you can use to embed the cell output in an HTML document.
-7. Profiler view selection.  From here you can see one of several dataset summaries (the first time you click one of these for a dataset, Vizier will need a few moments to generate the statistics).
-    * Default view: Show the dataset as a simple table
-    * Header Stats view: Show the dataset with simple statistics (e.g., histogram) in the header
-    * Detail Stats view: Show a detailed overview of each column of the dataset
+1. **Cell Definition.** This is where you write your script and/or enter options into the templated commands.  For non-script cells, this area collapses to a short summary.  Click the summary to edit.
+2. **Edit Button.**  You can always click this button to enter edit mode.
+3. **Freeze Menu.** Access options to freeze or thaw cells from this button.
+4. **Delete Button.** Click this button and *then click the confirmation checkmark.* to delete a cell.
+5. **Cell Status.** A brief summary of the cell's status (whether it's completed, running, and brief statistics if available).
+6. **Cell Output.** Any outputs produced by the cell will be displayed here.
 
-#### The Cell Menu
-![](https://vizierdb.info/assets/screenshots/Overview-CellMenu.png)
-
-* **Cell** 
-    * Edit: Edit the cell
-    * Copy: Create a copy of the cell
-    * Delete: Delete the cell
-* **Notebook** 
-    * Insert Cell Above: Insert a cell above this one
-    * Insert Cell Below: Insert a cell below this one
-    * Freeze Cells From Here: Suspend this cell and all cells below it.  Vizier will mark these cells as frozen and stop updating them.
-    * Thaw Cells Upto Here: Unsuspend this cell and all cells before it.  Vizier will immediately update these cells as needed and resume automatically updating their outputs.
-* **Branch**
-    * Create Branch: Create a new branch consisting of only this cell and all preceding cells.
-* **Filter**
-    * Hide ___: Create a new filter that hides (shows compactly) cells of this type in the workflow.
-
-#### The Dataset Menu
-![](https://vizierdb.info/assets/screenshots/Overview-DatasetMenu.png)
-
-* Download File: Download this dataset as a CSV file
-    * **Note**: If your dataset is really big, you'll need to use the "Unload Dataset" cell to export the dataset.
-* Copy URL to clipboard: Copy a URL to your clipboard that you can use to download the CSV file
-* Edit as Spreadsheet
-    * **Note**: Any edits to the dataset will be applied **here** and not at the end of the notebook.
-
-#### Header Stats View
-![](https://vizierdb.info/assets/screenshots/HeaderStatsView.png)
-
-
-#### Detail Stats View
-![](https://vizierdb.info/assets/screenshots/DetailStatsView.png)
 
 ## Artifact Immutability/Versioning
 
