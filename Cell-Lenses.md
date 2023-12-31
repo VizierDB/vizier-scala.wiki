@@ -100,12 +100,6 @@ Vizier supports the following geocoding services:
 - Google Maps: You will need your Google API key
 
 You can configure vizier in one of the following ways:
-* Command-line argument: When launching Vizier, pass either the `--osm-server` or `--google-api-key` flags.  
 * Enter the option via the Vizier settings panel.  Note, this is a per-project configuration and requires Vizier to be restarted.
+* Command-line argument: When launching Vizier, pass either the `--osm-server` or `--google-api-key` flags.  
 
-![image](https://github.com/VizierDB/vizier-scala/assets/3641553/153df304-de60-4c0d-8a72-f43a0e559f2d)
- 
-
-OSM and Google Maps as geocoding services.  
-
-V
