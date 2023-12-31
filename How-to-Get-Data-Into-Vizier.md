@@ -1,8 +1,8 @@
 ## What do you want to import?
-* [Linking Local Files](#linking-local-files)
-* [Linking to URLS](#linking-to-urls)
-* [From Another Workflow](#from-another-workflow)
-* [Python Ingest](#python-ingest)
+* [A file already on my computer](#linking-local-files)
+* [A dataset at a URL](#linking-to-urls)
+* [A dataset in another workflow](#from-another-workflow)
+* [Something I can load in python](#python-ingest)
 
 ## Linking Local Files
 
