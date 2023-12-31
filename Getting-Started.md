@@ -108,13 +108,9 @@ However, a spreadsheet cell is editable.  Click in any cell.
 
 WORK IN PROGRESS FROM THIS POINT.
 
-This is Vizier's spreadsheet view.  In addition to viewing the data here, you can also edit it.  We're going to be working with the B_BURGDORFERI column, and you might note that this column is missing some values.  That's because these values are given as a percentage of the `TOTAL_TESTED` column, and on those rows there's a 0 in `TOTAL_TESTED`.  That makes sense for the dataset, but we want to treat those values as being 0s.  Go ahead and **replace all of the missing B_BURGDORFERI values with 0s**.
+This is Vizier's spreadsheet view.  In addition to viewing the data here, you can also edit it.  We're going to be working with the B_BURGDORFERI column, and you might note that this column is missing some values.  That's because these values are given as a percentage of the `TOTAL_TESTED` column, and on those rows there's a 0 in `TOTAL_TESTED`.  That makes sense for the dataset, but we want to treat those values as being 0s.  Go ahead and **replace a bunch of the missing B_BURGDORFERI values with 0s** and hit the green save button.
 
-Now go back to the top bar and **click on Notebook** to get back to the notebook view.  You should see a bunch of "Update Cell" entries.
-
-![](https://vizierdb.info/assets/screenshots/GettingStarted/UpdateCell.png)
-
-Every time you make a change in the spreadsheet, it gets added to the notebook as part of a Vizier "Vizual Script" Cell.   This lets you keep track of everything you've done.  If you make a mistake, you can always delete any edit you make in the spreadsheet.  By default, Vizual collapses Vizual script cells together to make your notebook easier to read.  You can reveal the cells by clicking on them, or by going into the *Settings* menu.
+Changes that you make in the spreadsheet will be reflected in the `ticks` dataset.
 
 ### SQL Cells
 
@@ -126,9 +122,12 @@ SELECT * FROM ticks WHERE COUNTY = 'Albany'
 
 **name the output dataset `albany`** and **hit the green submit button**.
 
-![](https://vizierdb.info/assets/screenshots/GettingStarted/SQLCell.png)
+![](https://vizierdb.info/assets/screenshots/SQLCell.png)
 
 Vizier will think for a bit and you'll have a new dataset called `albany`.  You can take a look at that through the result tab.  You can find out more in the [SQL Cell Documentation](Cell-SQL).
+
+**CONTENT BELOW UPDATE IN PROGRESS**
+
 
 ### Plot Cells
 
