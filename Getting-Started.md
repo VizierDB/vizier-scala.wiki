@@ -105,9 +105,6 @@ Vizier lets you edit data inline.  To see how this works, **Click the spreadshee
 
 However, a spreadsheet cell is editable.  Click in any cell.
 
-
-WORK IN PROGRESS FROM THIS POINT.
-
 This is Vizier's spreadsheet view.  In addition to viewing the data here, you can also edit it.  We're going to be working with the B_BURGDORFERI column, and you might note that this column is missing some values.  That's because these values are given as a percentage of the `TOTAL_TESTED` column, and on those rows there's a 0 in `TOTAL_TESTED`.  That makes sense for the dataset, but we want to treat those values as being 0s.  Go ahead and **replace a bunch of the missing B_BURGDORFERI values with 0s** and hit the green save button.
 
 Changes that you make in the spreadsheet will be reflected in the `ticks` dataset.
