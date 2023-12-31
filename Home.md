@@ -17,7 +17,7 @@ A few distinguishing features:
 3. [Basic Concepts](Vizier-Concepts)
    * [Vizier Overview](Vizier-Overview)
    * [... if you're coming from Jupyter](Migrating-from-Jupyter)
-4. [The Vizier Spreadsheet](Vizier-Spreadsheet)
+4. [Vizier Spreadsheets](Vizier-Spreadsheet)
 5. Using Vizier Cells
    * Using the [Load Dataset Cell](Cell-LoadDataset)
    * Using the [Python Cell](Cell-Python)
