@@ -4,7 +4,7 @@ Unlike Jupyter, **variables and imports from one cell are not available in later
 
 # The Python Cell
 ## Python
-![](https://vizierdb.info/assets/screenshots/PythonCell.png)
+![](https://vizierdb.info/graphics/screenshots/PythonCell.png)
 
 The Python cell executes a single [Python 3](https://www.python.org/) script in a fresh kernel.
 
