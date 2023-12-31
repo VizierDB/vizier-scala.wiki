@@ -4,7 +4,6 @@ Sampling cells allow you to generate partial samples of a datset.  Vizier curren
 3. Automatically Stratified
 
 ## Basic Sample
-![Basic Sampling Cell](https://vizierdb.info/assets/screenshots/Sampling-Basic.png)
 This cell generates a new dataset consisting of a randomly selected subset of cells in the input.  Samples are chosen based on a uniform sampling rate across all cells.
 
 * **Input Dataset**: The dataset to sample
@@ -12,7 +11,6 @@ This cell generates a new dataset consisting of a randomly selected subset of ce
 * **Output Dataset (optional)**: The name to assign the sampled dataset (defaults to the name of the input dataset with `_sample` appended)
 
 ## Manually Stratified Sample
-![Manually Stratified Sampling Cell](https://vizierdb.info/assets/screenshots/Sampling-ManualStratified.png)
 This cell generates a new dataset consisting of a subset of the cells in the input.  Samples are chosen based on a manually provided rate that varies based on a categorical attribute.
 
 * **Input Dataset**: The dataset to sample
@@ -24,7 +22,6 @@ This cell generates a new dataset consisting of a subset of the cells in the inp
 
 
 ## Automatically Stratified Sample
-![Automatically Stratified Sampling Cell](https://vizierdb.info/assets/screenshots/Sampling-AutomaticStratified.png)
 This cell generates a new dataset consisting of a subset of the cells in the input.  Samples are chosen to ensure equal representation from each value of a specified categorical attribute.  Note that if too few records exist for one or more values of the categorical attribute, the cell will generate an error.
 
 * **Input Dataset**: The dataset to sample.
