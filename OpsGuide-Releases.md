@@ -29,7 +29,7 @@ The release procedure for the Vizier repository is:
 8. `bash scripts/bootstrap.sh`
 9. Create a new release off of the master branch in GitHub, using the resulting `bin/vizier` binary.  Don't forget to set the tag name.
 10. Update the version branch to have a `0.0.1-SNAPSHOT` version
-11. Create and publish the docker build (see below).
+11. `python3 scripts/build_docker.py okennedy/vizier:vX.Y.Z` *(Update the tag name appropriately; Requires authority to push to the tag)*
 12. Close the active milestone and create a milestone and draft commit for the next 0.0.1 version.
 
 (TODO: Automate these steps)
@@ -39,14 +39,6 @@ The release procedure for the Vizier repository is:
 
 #### Coursier Manifest
 [Coursier](https://get-coursier.io/docs/cli-bootstrap) provides a way to install files based on a small manifest file located at https://vizierdb.info/coursier.json  This file needs to be re-generated for each Vizier release.  GitLab takes care of this automatically during the release process for vizier-scala.
-
-#### Docker
-
-```
-sbt checkout
-bash 'cd upstream/docker;git pull'
-python3 script/build_docker.py # may require a sudo; `usermod -aG docker` if so
-```
 
 ## Version Management Guidelines
 
